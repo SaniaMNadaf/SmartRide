@@ -14,9 +14,9 @@ export const MANDYA_ROUTE_STOPS = [
   {
     id: 'court',
     name: 'Park / Court Stop',
-    subtitle: 'Pickup Stop 2 • District Court Rd',
-    lat: 12.5218,
-    lng: 76.8842,
+    subtitle: 'Pickup Stop 2 • Bangalore–Mysore Rd',
+    lat: 12.5263,
+    lng: 76.8837,
   },
   {
     id: 'pesce',
@@ -28,7 +28,7 @@ export const MANDYA_ROUTE_STOPS = [
 ];
 
 const OSRM_ROUTE_URL =
-  'https://router.project-osrm.org/route/v1/driving/76.8786,12.5175;76.8842,12.5218;76.88961,12.52799?overview=full&geometries=geojson';
+  'https://router.project-osrm.org/route/v1/driving/76.8786,12.5175;76.8837,12.5263;76.88961,12.52799?overview=full&geometries=geojson';
 
 function createStopIcon(isDestination = false) {
   const bg = isDestination ? '#17324D' : '#2563EB';
