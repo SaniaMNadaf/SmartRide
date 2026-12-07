@@ -27,6 +27,7 @@ export function useDriverPortal() {
     refreshDriverPortal: ctx.refreshDriverPortal,
     dispatchAlerts: ctx.dispatchAlerts,
     setDispatchAlerts: ctx.setDispatchAlerts,
+    driverNotifications: ctx.driverNotifications || [],
     stopsWithDemand: ctx.driverStopsWithDemand,
     startTrip: ctx.startTrip,
     endTrip: ctx.endTrip,

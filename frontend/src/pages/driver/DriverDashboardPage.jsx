@@ -45,6 +45,7 @@ export default function DriverDashboardPage() {
     driverActionLoading,
     isDriverApiActive,
     driverGps,
+    driverNotifications = [],
     startTrip,
     endTrip,
     setBusFull,
@@ -251,6 +252,44 @@ export default function DriverDashboardPage() {
 
       {/* Live Student Pickup Counts */}
       <PickupCountsSection />
+
+      {/* Driver Realtime Notifications */}
+      {driverNotifications.length > 0 && (
+        <section
+          aria-label="Driver Notifications"
+          className="w-full bg-surface rounded-lg border border-outline-variant p-gutter-md shadow-[0_6px_20px_-8px_rgba(23,50,77,0.06)] flex flex-col gap-gutter-sm"
+        >
+          <div className="flex items-center justify-between">
+            <h2 className="font-headline text-title-md text-navy-blue">
+              Pickup &amp; Dispatch Alerts
+            </h2>
+            <StatusBadge tone="primary">{driverNotifications.length}</StatusBadge>
+          </div>
+          <div className="flex flex-col gap-gutter-xs">
+            {driverNotifications.slice(0, 5).map((notif) => (
+              <div
+                key={notif.id}
+                className="rounded-md bg-surface-container-low border border-outline-variant px-gutter-md py-2.5 flex items-start justify-between gap-gutter-sm"
+              >
+                <div className="flex flex-col gap-0.5">
+                  <span className="font-label text-label-md text-navy-blue flex items-center gap-1.5">
+                    {!notif.read && (
+                      <span className="w-2 h-2 rounded-full bg-accent-blue shrink-0" aria-hidden="true" />
+                    )}
+                    {notif.title}
+                  </span>
+                  <span className="font-body text-body-sm text-on-surface-variant">
+                    {notif.message}
+                  </span>
+                </div>
+                <span className="font-label text-label-sm text-on-surface-variant shrink-0">
+                  {notif.time}
+                </span>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* Bus Capacity One-Tap Control */}
       <CapacityToggle

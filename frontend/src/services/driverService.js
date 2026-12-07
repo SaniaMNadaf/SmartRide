@@ -74,6 +74,13 @@ export async function fetchDriverDemand(session, options = {}) {
   });
 }
 
+export async function fetchDriverMessages(session, options = {}) {
+  return apiRequest('/messages', {
+    method: 'GET',
+    ...getRequestAuth(session, options),
+  });
+}
+
 export async function fetchDriverWaitingRequests(session, options = {}) {
   return apiRequest('/requests/driver/waiting', {
     method: 'GET',
@@ -110,10 +117,11 @@ export async function loadDriverPortalSnapshot(
   { operatingDate } = {},
   options = {},
 ) {
-  const [profileRes, activeStateRes, demandRes] = await Promise.all([
+  const [profileRes, activeStateRes, demandRes, messagesRes] = await Promise.all([
     fetchDriverProfile(session, options),
     fetchDriverActiveState(session, { operatingDate }, options),
     fetchDriverDemand(session, options),
+    fetchDriverMessages(session, options).catch(() => ({ messages: [] })),
   ]);
 
   return {
@@ -123,5 +131,6 @@ export async function loadDriverPortalSnapshot(
     assignedBus: activeStateRes?.assignedBus || null,
     operatingDateKey: activeStateRes?.operatingDateKey || operatingDate || null,
     demandStops: demandRes?.stops || [],
+    messages: messagesRes?.messages || [],
   };
 }

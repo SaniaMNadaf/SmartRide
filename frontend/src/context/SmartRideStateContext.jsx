@@ -320,6 +320,7 @@ export function SmartRideStateProvider({
   const [busCapacityMap, setBusCapacityMap] = useState(readPersistedBusCapacityMap);
   const [apiDriverLifecycle, setApiDriverLifecycle] = useState(null);
   const [apiDriverStops, setApiDriverStops] = useState(null);
+  const [driverNotifications, setDriverNotifications] = useState([]);
   const [driverLoading, setDriverLoading] = useState(false);
   const [driverActionLoading, setDriverActionLoading] = useState(false);
   const [driverGps, setDriverGps] = useState({
@@ -975,6 +976,15 @@ export function SmartRideStateProvider({
         setApiDriverLifecycle(mappedLifecycle);
         setApiDriverStops(
           mapBackendDriverPickupStops(snapshot.demandStops, DRIVER_ROUTE_STOPS),
+        );
+        const rawMsgs = (snapshot.messages || []).filter((m) => {
+          if (m.message?.includes('[D2-DISPATCH:BUS-112]')) {
+            return mappedProfile.busCode === 'BUS-112';
+          }
+          return true;
+        });
+        setDriverNotifications(
+          mapBackendNotifications(rawMsgs, readReadMessageIds(mappedProfile.id)),
         );
         syncLocalFleetForDriver(mappedProfile, mappedLifecycle);
         return snapshot;
@@ -2165,6 +2175,7 @@ export function SmartRideStateProvider({
         refreshDriverPortal,
         dispatchAlerts,
         setDispatchAlerts,
+        driverNotifications,
         driverStopsWithDemand,
         loginMockDriver,
         startTrip,
