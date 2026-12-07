@@ -9,7 +9,7 @@ import {
 } from 'lucide-react';
 import PickupCountsSection from '../../components/driver/PickupCountsSection.jsx';
 import DriverLayout from '../../components/layout/DriverLayout.jsx';
-import RouteMapPlaceholder from '../../components/map/RouteMapPlaceholder.jsx';
+import LeafletRouteMap from '../../components/map/LeafletRouteMap.jsx';
 import AlertBanner from '../../components/ui/AlertBanner.jsx';
 import Button from '../../components/ui/Button.jsx';
 import CapacityToggle from '../../components/ui/CapacityToggle.jsx';
@@ -112,6 +112,12 @@ export default function DriverActiveTripPage() {
           id: driverProfile.busCode,
           x: 248,
           y: 240,
+          latitude: driverGps?.latitude ?? null,
+          longitude: driverGps?.longitude ?? null,
+          direction:
+            driverProfile.busCode === 'BUS-112'
+              ? 'PES College of Engineering → Park / Court Stop → KSRTC Bus Stand'
+              : 'KSRTC Bus Stand → Park / Court Stop → PES College of Engineering',
           label: busMarkerLabel,
           status: busMarkerStatus,
           labelPlacement: 'bottom',
@@ -158,20 +164,18 @@ export default function DriverActiveTripPage() {
         </div>
       </section>
 
-      {/* Map-First Live Route Placeholder */}
-      <RouteMapPlaceholder
-        stops={ACTIVE_TRIP_STOPS}
+      {/* Map-First Live Route */}
+      <LeafletRouteMap
         buses={mapBuses}
+        gpsState={
+          driverLoading
+            ? 'connecting'
+            : tripState === 'active' && driverGps?.hasLiveGps
+              ? 'live'
+              : 'unavailable'
+        }
         heightClass="h-80"
         ariaLabel={`Route map showing ${driverProfile.busCode} along ${DRIVER_COMMON_ROUTE}`}
-        topLeftOverlay={
-          <div className="inline-flex items-center gap-1.5">
-            <Navigation className="w-3.5 h-3.5 text-accent-blue" aria-hidden="true" />
-            <span className="font-mono text-mono-sm text-navy-blue tabular-nums">
-              {driverProfile.busCode} • Common Route
-            </span>
-          </div>
-        }
       />
 
       {/* Route Progress: Current Location, Current Stop & Next Stop */}
