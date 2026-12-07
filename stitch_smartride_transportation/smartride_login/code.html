@@ -1,0 +1,427 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In — SmartRide</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'navy-blue': '#17324D',
+        'accent-blue': '#2878B5',
+        'canvas-bg': '#F7F9FC',
+        'primary': '#2878B5',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E8F1FF',
+        'on-primary-container': '#003354',
+        'secondary': '#17324D',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#D1E4FF',
+        'on-secondary-container': '#17324D',
+        'surface': '#FFFFFF',
+        'surface-container-low': '#F7F9FC',
+        'surface-container': '#EEF1F8',
+        'surface-container-high': '#E0E2EA',
+        'on-surface': '#17324D',
+        'on-surface-variant': '#43474D',
+        'outline': '#74777E',
+        'outline-variant': '#D5DAE2',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#BF0715',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#690005',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.025em', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.015em', fontWeight: '700' }],
+        'headline-md': ['26px', { lineHeight: '32px', letterSpacing: '-0.015em', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '-0.005em', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0em', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0em', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.01em', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0em', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-canvas-bg text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container">
+
+  <main class="min-h-[1024px] w-full flex items-center justify-center px-gutter-md py-gutter-lg sm:px-gutter-lg lg:px-section lg:py-gutter-xl" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="w-full max-w-6xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl lg:gap-section items-center">
+
+      <!-- LEFT SECTION: Brand Story, Route Illustration & Feature Highlights -->
+      <section aria-label="SmartRide Platform Overview" class="lg:col-span-7 flex flex-col gap-gutter-lg">
+
+        <!-- Brand Mark (Desktop & Tablet) -->
+        <div class="flex items-center gap-gutter-sm">
+          <div class="w-10 h-10 rounded-md bg-navy-blue text-on-primary flex items-center justify-center shadow-sm shrink-0" aria-hidden="true">
+            <!-- Custom Bus + Location Pin Logo Mark -->
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2c-3.3 0-6 2.6-6 5.8 0 3.7 4.2 7.8 5.5 9a.7.7 0 0 0 1 0c1.3-1.2 5.5-5.3 5.5-9C18 4.6 15.3 2 12 2Z"></path>
+              <rect x="8.5" y="5.5" width="7" height="5" rx="1.2" fill="currentColor" fill-opacity="0.15"></rect>
+              <path d="M9.5 10.5v1M14.5 10.5v1"></path>
+              <path d="M5 20.5h14" stroke-dasharray="2 2"></path>
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-lg text-navy-blue tracking-tight leading-none" data-design-text-token="title-lg">SmartRide</span>
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Campus Transit &amp; Dispatch</span>
+          </div>
+        </div>
+
+        <!-- Hero Copy -->
+        <div class="flex flex-col gap-gutter-sm">
+          <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile lg:text-display-lg text-navy-blue text-balance">Your Journey, Smarter.</h1>
+          <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant text-pretty max-w-prose">Track your college bus, stay updated and make every commute predictable.</p>
+        </div>
+
+        <!-- Route Illustration -->
+        <div class="rounded-lg border border-outline-variant bg-surface p-gutter-sm shadow-[0_8px_24px_-12px_rgba(23,50,77,0.08)] overflow-hidden">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrANPqSl6T7K8g3oTOr_N0GCzaMZts8xbb3-IwWmqnHJo8jef2xEnIsZzqdvMPAZISbZST-JQHWRmVJTDBeuXw4HGYZ5p4LZTL9hMWmbi4-yiqOKpDK8QWHkH67vfjw0w8rOvKiS5aFdFH2vmomd-mAgt9TOWAdFAW_V1Onjnw913Qatvs7n-PQ6_1UX4uNk_a9lI6CfTeNW4BXTFwgCX3HeqcMoABk3CkSAghhwHqYe2Vp8lBgYWwMNc2YI6sAFnQQDW5m2tSGEASfnBg" alt="SmartRide college shuttle bus travelling along a campus route with live location pins" class="w-full h-48 sm:h-64 lg:h-72 object-cover rounded-md">
+        </div>
+
+        <!-- Three Feature Highlights -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md" aria-label="Key platform capabilities">
+          <div class="flex items-center gap-gutter-sm rounded-md bg-surface border border-outline-variant px-gutter-md py-3 shadow-[0_2px_8px_-4px_rgba(23,50,77,0.06)]">
+            <div class="w-8 h-8 rounded-DEFAULT bg-primary-container text-accent-blue flex items-center justify-center shrink-0" aria-hidden="true">
+              <i data-lucide="map-pin" class="w-4 h-4"></i>
+            </div>
+            <span class="font-label text-label-md text-navy-blue" data-design-text-token="label-md">Live Bus Tracking</span>
+          </div>
+
+          <div class="flex items-center gap-gutter-sm rounded-md bg-surface border border-outline-variant px-gutter-md py-3 shadow-[0_2px_8px_-4px_rgba(23,50,77,0.06)]">
+            <div class="w-8 h-8 rounded-DEFAULT bg-primary-container text-accent-blue flex items-center justify-center shrink-0" aria-hidden="true">
+              <i data-lucide="route" class="w-4 h-4"></i>
+            </div>
+            <span class="font-label text-label-md text-navy-blue" data-design-text-token="label-md">Smart Bus Dispatch</span>
+          </div>
+
+          <div class="flex items-center gap-gutter-sm rounded-md bg-surface border border-outline-variant px-gutter-md py-3 shadow-[0_2px_8px_-4px_rgba(23,50,77,0.06)]">
+            <div class="w-8 h-8 rounded-DEFAULT bg-primary-container text-accent-blue flex items-center justify-center shrink-0" aria-hidden="true">
+              <i data-lucide="radio" class="w-4 h-4"></i>
+            </div>
+            <span class="font-label text-label-md text-navy-blue" data-design-text-token="label-md">Real-Time Updates</span>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- RIGHT SECTION: Clean Login Card -->
+      <section aria-label="Sign In Form" class="lg:col-span-5 flex justify-center lg:justify-end">
+        <!-- COMPONENT: card-elevated -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full max-w-md bg-surface rounded-lg border border-outline-variant p-gutter-lg sm:p-gutter-xl shadow-[0_10px_30px_-10px_rgba(23,50,77,0.08),0_4px_12px_-4px_rgba(23,50,77,0.04)] flex flex-col gap-gutter-lg">
+          <!-- Card Header: Logo + Welcome Back -->
+          <header class="flex flex-col gap-gutter-md">
+            <div class="flex items-center gap-gutter-sm">
+              <div class="w-9 h-9 rounded-DEFAULT bg-primary-container text-accent-blue flex items-center justify-center shrink-0" aria-hidden="true">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2c-3.3 0-6 2.6-6 5.8 0 3.7 4.2 7.8 5.5 9a.7.7 0 0 0 1 0c1.3-1.2 5.5-5.3 5.5-9C18 4.6 15.3 2 12 2Z"></path>
+                  <rect x="8.5" y="5.5" width="7" height="5" rx="1"></rect>
+                </svg>
+              </div>
+              <span class="font-headline text-title-md text-navy-blue" data-design-text-token="title-md">SmartRide</span>
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <h2 class="font-headline text-headline-md text-navy-blue" data-design-text-token="headline-md">Welcome Back</h2>
+              <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Sign in to access your SmartRide account.</p>
+            </div>
+          </header>
+
+          <!-- Form-level Error / Info Alert (Hidden by default, toggled via validation/submit) -->
+          <!-- COMPONENT: alert-error -->
+          <div id="login-error-alert" role="alert" data-component-id="alert-error" data-component-type="alert" data-component-variant="error" class="hidden items-start gap-gutter-sm rounded-md border border-error/25 bg-error-container px-gutter-md py-3 text-on-error-container">
+            <i data-lucide="alert-circle" class="w-4 h-4 mt-0.5 shrink-0 text-error" aria-hidden="true"></i>
+            <span id="login-error-text" class="flex-1 font-body text-body-sm" data-design-text-token="body-sm">Incorrect email or password. Check your credentials and try again.</span>
+          </div>
+
+          <!-- COMPONENT: alert-info -->
+          <div id="login-info-alert" role="status" data-component-id="alert-info" data-component-type="alert" data-component-variant="info" class="hidden items-start gap-gutter-sm rounded-md border border-primary/20 bg-primary-container px-gutter-md py-3 text-on-primary-container">
+            <i data-lucide="info" class="w-4 h-4 mt-0.5 shrink-0 text-accent-blue" aria-hidden="true"></i>
+            <span id="login-info-text" class="flex-1 font-body text-body-sm" data-design-text-token="body-sm">Enter your college email above and click Forgot password to receive a reset link.</span>
+            <button type="button" id="dismiss-info-btn" aria-label="Dismiss alert" class="text-on-primary-container/70 hover:text-on-primary-container">
+              <i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i>
+            </button>
+          </div>
+
+          <!-- Login Form -->
+          <form id="smartride-login-form" novalidate class="flex flex-col gap-gutter-md">
+
+            <!-- Email Input -->
+            <!-- COMPONENT: input-field-icon -->
+            <div data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs w-full">
+              <label for="email" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Email address</label>
+              <div class="relative flex items-center">
+                <span aria-hidden="true" id="email-leading-icon" class="pointer-events-none absolute left-3.5 text-on-surface-variant flex items-center">
+                  <i data-lucide="mail" class="w-4 h-4"></i>
+                </span>
+                <input id="email" name="email" type="email" autocomplete="email" inputmode="email" required placeholder="name@college.edu" aria-describedby="email-error" class="w-full rounded-md border border-outline-variant bg-surface pl-10 pr-gutter-md py-2.5 font-body text-body-md text-on-surface placeholder:text-outline focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none transition-colors duration-state-change ease-state-change">
+              </div>
+              <span id="email-error" role="alert" class="hidden font-body text-body-sm text-error" data-design-text-token="body-sm">Please enter a valid college email address.</span>
+            </div>
+
+            <!-- Password Input with Show/Hide Toggle -->
+            <!-- COMPONENT: input-field-password -->
+            <div data-component-id="input-field-password" data-component-type="input-field" data-component-variant="password" class="flex flex-col gap-gutter-xs w-full">
+              <label for="password" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Password</label>
+              <div class="relative flex items-center">
+                <span aria-hidden="true" id="password-leading-icon" class="pointer-events-none absolute left-3.5 text-on-surface-variant flex items-center">
+                  <i data-lucide="lock" class="w-4 h-4"></i>
+                </span>
+                <input id="password" name="password" type="password" autocomplete="current-password" required placeholder="Enter your password" aria-describedby="password-error" class="w-full rounded-md border border-outline-variant bg-surface pl-10 pr-11 py-2.5 font-body text-body-md text-on-surface placeholder:text-outline focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none transition-colors duration-state-change ease-state-change">
+                <!-- COMPONENT: button-icon -->
+                <button id="toggle-password-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Show password" aria-pressed="false" class="absolute right-2 inline-flex items-center justify-center p-1.5 rounded-DEFAULT text-on-surface-variant hover:text-on-surface hover:bg-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change">
+                  <i id="eye-icon" data-lucide="eye" class="w-4 h-4" aria-hidden="true"></i>
+                  <i id="eye-off-icon" data-lucide="eye-off" class="w-4 h-4 hidden" aria-hidden="true"></i>
+                </button>
+              </div>
+              <span id="password-error" role="alert" class="hidden font-body text-body-sm text-error" data-design-text-token="body-sm">Password must be at least 6 characters.</span>
+            </div>
+
+            <!-- Remember Me & Forgot Password -->
+            <div class="flex items-center justify-between gap-gutter-sm pt-gutter-xs">
+              <!-- COMPONENT: checkbox-standard -->
+              <label data-component-id="checkbox-standard" data-component-type="checkbox" data-component-variant="standard" class="inline-flex items-center gap-gutter-sm cursor-pointer select-none">
+                <input id="remember-me" type="checkbox" name="remember" value="yes" class="w-4 h-4 rounded-sm border-outline text-primary focus:ring-2 focus:ring-primary/25 focus:ring-offset-0 transition-colors duration-state-change ease-state-change">
+                <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Remember me</span>
+              </label>
+
+              <button id="forgot-password-link" type="button" class="font-label text-label-md text-accent-blue hover:text-navy-blue focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-md">Forgot password?</span>
+              </button>
+            </div>
+
+            <!-- Primary Sign In Button -->
+            <!-- COMPONENT: button-primary -->
+            <button id="sign-in-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="mt-gutter-xs w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-md bg-accent-blue text-on-primary font-label text-label-lg shadow-sm hover:bg-navy-blue focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-blue focus-visible:ring-offset-2 active:bg-navy-blue transition-colors duration-state-change ease-state-change disabled:opacity-70 disabled:cursor-not-allowed">
+              <svg id="sign-in-spinner" class="hidden w-4 h-4 animate-spin" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3"></circle>
+                <path class="opacity-85" fill="currentColor" d="M4 12a8 8 0 018-8v3a5 5 0 00-5 5H4z"></path>
+              </svg>
+              <span id="sign-in-btn-label" data-design-text-token="label-lg">Sign In</span>
+            </button>
+
+          </form>
+
+          <!-- Card Footer -->
+          <footer class="pt-gutter-md border-t border-outline-variant text-center">
+            <p class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">College Transportation Management System.</p>
+          </footer>
+        </article>
+      </section>
+
+    </div>
+  </main>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) {
+        lucide.createIcons();
+      }
+
+      const form = document.getElementById('smartride-login-form');
+      const emailInput = document.getElementById('email');
+      const passwordInput = document.getElementById('password');
+      const emailError = document.getElementById('email-error');
+      const passwordError = document.getElementById('password-error');
+      const emailIcon = document.getElementById('email-leading-icon');
+      const passwordIcon = document.getElementById('password-leading-icon');
+      const togglePasswordBtn = document.getElementById('toggle-password-btn');
+      const eyeIcon = document.getElementById('eye-icon');
+      const eyeOffIcon = document.getElementById('eye-off-icon');
+      const signInBtn = document.getElementById('sign-in-btn');
+      const signInSpinner = document.getElementById('sign-in-spinner');
+      const signInBtnLabel = document.getElementById('sign-in-btn-label');
+      const errorAlert = document.getElementById('login-error-alert');
+      const errorAlertText = document.getElementById('login-error-text');
+      const infoAlert = document.getElementById('login-info-alert');
+      const infoAlertText = document.getElementById('login-info-text');
+      const dismissInfoBtn = document.getElementById('dismiss-info-btn');
+      const forgotPasswordLink = document.getElementById('forgot-password-link');
+
+      const setFieldError = (input, errorEl, iconEl, message) => {
+        if (message) {
+          input.setAttribute('aria-invalid', 'true');
+          input.classList.remove('border-outline-variant', 'focus:border-primary', 'focus:ring-primary/20');
+          input.classList.add('border-error', 'bg-error-container/25', 'focus:border-error', 'focus:ring-error/20');
+          iconEl.classList.remove('text-on-surface-variant');
+          iconEl.classList.add('text-error');
+          errorEl.textContent = message;
+          errorEl.classList.remove('hidden');
+        } else {
+          input.removeAttribute('aria-invalid');
+          input.classList.remove('border-error', 'bg-error-container/25', 'focus:border-error', 'focus:ring-error/20');
+          input.classList.add('border-outline-variant', 'focus:border-primary', 'focus:ring-primary/20');
+          iconEl.classList.remove('text-error');
+          iconEl.classList.add('text-on-surface-variant');
+          errorEl.classList.add('hidden');
+        }
+      };
+
+      const setLoading = (isLoading) => {
+        signInBtn.disabled = isLoading;
+        if (isLoading) {
+          signInSpinner.classList.remove('hidden');
+          signInBtnLabel.textContent = 'Signing In...';
+        } else {
+          signInSpinner.classList.add('hidden');
+          signInBtnLabel.textContent = 'Sign In';
+        }
+      };
+
+      togglePasswordBtn.addEventListener('click', () => {
+        const isHidden = passwordInput.type === 'password';
+        passwordInput.type = isHidden ? 'text' : 'password';
+        togglePasswordBtn.setAttribute('aria-pressed', String(isHidden));
+        togglePasswordBtn.setAttribute('aria-label', isHidden ? 'Hide password' : 'Show password');
+        eyeIcon.classList.toggle('hidden', isHidden);
+        eyeOffIcon.classList.toggle('hidden', !isHidden);
+      });
+
+      emailInput.addEventListener('input', () => {
+        setFieldError(emailInput, emailError, emailIcon, '');
+        errorAlert.classList.add('hidden');
+        errorAlert.classList.remove('flex');
+      });
+
+      passwordInput.addEventListener('input', () => {
+        setFieldError(passwordInput, passwordError, passwordIcon, '');
+        errorAlert.classList.add('hidden');
+        errorAlert.classList.remove('flex');
+      });
+
+      dismissInfoBtn.addEventListener('click', () => {
+        infoAlert.classList.add('hidden');
+        infoAlert.classList.remove('flex');
+      });
+
+      forgotPasswordLink.addEventListener('click', () => {
+        errorAlert.classList.add('hidden');
+        errorAlert.classList.remove('flex');
+        const emailVal = emailInput.value.trim();
+        if (emailVal && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal)) {
+          infoAlertText.textContent = `Password reset instructions have been sent to ${emailVal}.`;
+        } else {
+          infoAlertText.textContent = 'Enter your college email address above and select Forgot password again to receive a reset link.';
+        }
+        infoAlert.classList.remove('hidden');
+        infoAlert.classList.add('flex');
+      });
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        errorAlert.classList.add('hidden');
+        errorAlert.classList.remove('flex');
+        infoAlert.classList.add('hidden');
+        infoAlert.classList.remove('flex');
+
+        const emailVal = emailInput.value.trim();
+        const passwordVal = passwordInput.value;
+        let hasError = false;
+
+        if (!emailVal) {
+          setFieldError(emailInput, emailError, emailIcon, 'Email address is required.');
+          hasError = true;
+        } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal)) {
+          setFieldError(emailInput, emailError, emailIcon, 'Please enter a valid college email address.');
+          hasError = true;
+        } else {
+          setFieldError(emailInput, emailError, emailIcon, '');
+        }
+
+        if (!passwordVal) {
+          setFieldError(passwordInput, passwordError, passwordIcon, 'Password is required.');
+          hasError = true;
+        } else if (passwordVal.length < 6) {
+          setFieldError(passwordInput, passwordError, passwordIcon, 'Password must be at least 6 characters.');
+          hasError = true;
+        } else {
+          setFieldError(passwordInput, passwordError, passwordIcon, '');
+        }
+
+        if (hasError) return;
+
+        setLoading(true);
+        setTimeout(() => {
+          setLoading(false);
+          if (emailVal.toLowerCase().includes('error')) {
+            errorAlertText.textContent = 'Incorrect email or password. Check your credentials and try again.';
+            errorAlert.classList.remove('hidden');
+            errorAlert.classList.add('flex');
+          } else {
+            infoAlertText.textContent = `Signed in as ${emailVal}. Redirecting to your SmartRide portal...`;
+            infoAlert.classList.remove('hidden');
+            infoAlert.classList.add('flex');
+          }
+        }, 850);
+      });
+    });
+  </script>
+
+
+
+</body></html>

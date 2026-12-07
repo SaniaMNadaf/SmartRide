@@ -1,0 +1,559 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings — SmartRide Admin</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'navy-blue': '#17324D',
+        'accent-blue': '#2878B5',
+        'canvas-bg': '#F7F9FC',
+        'primary': '#2878B5',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E8F1FF',
+        'on-primary-container': '#003354',
+        'secondary': '#17324D',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#D1E4FF',
+        'on-secondary-container': '#17324D',
+        'surface': '#FFFFFF',
+        'surface-container-low': '#F7F9FC',
+        'surface-container': '#EEF1F8',
+        'surface-container-high': '#E0E2EA',
+        'on-surface': '#17324D',
+        'on-surface-variant': '#43474D',
+        'outline': '#74777E',
+        'outline-variant': '#D5DAE2',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#BF0715',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#690005',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.025em', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.015em', fontWeight: '700' }],
+        'headline-md': ['26px', { lineHeight: '32px', letterSpacing: '-0.015em', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '-0.005em', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0em', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0em', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.01em', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0em', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-canvas-bg text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container overflow-x-hidden">
+
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- DESKTOP SIDEBAR NAVIGATION -->
+    <aside aria-label="Admin Navigation" class="hidden lg:flex lg:w-64 lg:shrink-0 lg:flex-col lg:justify-between bg-surface border-r border-outline-variant min-h-[1024px] sticky top-0" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-lg p-gutter-md">
+        <!-- Brand -->
+        <div class="flex items-center gap-gutter-sm px-2 py-1">
+          <div class="w-9 h-9 rounded-DEFAULT bg-navy-blue text-on-primary flex items-center justify-center shadow-sm shrink-0" aria-hidden="true">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2c-3.3 0-6 2.6-6 5.8 0 3.7 4.2 7.8 5.5 9a.7.7 0 0 0 1 0c1.3-1.2 5.5-5.3 5.5-9C18 4.6 15.3 2 12 2Z"></path>
+              <rect x="8.5" y="5.5" width="7" height="5" rx="1.2" fill="currentColor" fill-opacity="0.15"></rect>
+              <path d="M5 20.5h14" stroke-dasharray="2 2"></path>
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-md text-navy-blue" data-design-text-token="title-md">SmartRide</span>
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Admin Portal</span>
+          </div>
+        </div>
+
+        <!-- Primary Sidebar Links -->
+        <nav class="flex flex-col gap-1" aria-label="Operations">
+          <a href="../admin-dashboard/AdminDashboard.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container hover:text-navy-blue font-label text-label-md transition-colors duration-state-change ease-state-change">
+            <i data-lucide="layout-dashboard" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span data-design-text-token="label-md">Dashboard</span>
+          </a>
+          <a href="../admin-live-operations/AdminLiveOperations.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container hover:text-navy-blue font-label text-label-md transition-colors duration-state-change ease-state-change">
+            <i data-lucide="radio" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span data-design-text-token="label-md">Live Operations</span>
+          </a>
+          <a href="../admin-manage-buses/AdminManageBuses.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container hover:text-navy-blue font-label text-label-md transition-colors duration-state-change ease-state-change">
+            <i data-lucide="bus-front" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span data-design-text-token="label-md">Manage Buses</span>
+          </a>
+          <a href="../admin-manage-drivers/AdminManageDrivers.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container hover:text-navy-blue font-label text-label-md transition-colors duration-state-change ease-state-change">
+            <i data-lucide="users" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span data-design-text-token="label-md">Manage Drivers</span>
+          </a>
+          <a href="../admin-manage-students/AdminManageStudents.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container hover:text-navy-blue font-label text-label-md transition-colors duration-state-change ease-state-change">
+            <i data-lucide="graduation-cap" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span data-design-text-token="label-md">Manage Students</span>
+          </a>
+          <a href="../admin-dispatch-management/AdminDispatchManagement.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container hover:text-navy-blue font-label text-label-md transition-colors duration-state-change ease-state-change">
+            <i data-lucide="route" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span data-design-text-token="label-md">Dispatch Management</span>
+          </a>
+          <a href="../admin-notifications/AdminNotifications.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container hover:text-navy-blue font-label text-label-md transition-colors duration-state-change ease-state-change">
+            <i data-lucide="bell" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span data-design-text-token="label-md">Notifications &amp; Alerts</span>
+          </a>
+          <a href="#settings-content" aria-current="page" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-md bg-primary-container/70 text-navy-blue font-label text-label-lg">
+            <i data-lucide="settings" class="w-4 h-4 text-accent-blue shrink-0" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg">Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Admin Profile & Logout (Sidebar Footer) -->
+      <div class="p-gutter-md border-t border-outline-variant flex flex-col gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm px-2 py-1">
+          <div class="w-10 h-10 rounded-full bg-primary-container text-on-primary-container border border-primary/20 flex items-center justify-center font-headline text-label-lg shrink-0" aria-hidden="true">
+            TA
+          </div>
+          <div class="flex flex-col min-w-0">
+            <span class="font-label text-label-lg text-navy-blue truncate" data-design-text-token="label-lg">Transport Admin</span>
+            <span class="font-body text-body-sm text-on-surface-variant truncate" data-design-text-token="body-sm">PESCE Mandya</span>
+          </div>
+        </div>
+
+        <a href="../login/SmartRideLogin.html" class="w-full min-h-10 inline-flex items-center justify-center gap-gutter-xs px-3 py-2 rounded-md border border-outline-variant bg-surface text-error hover:bg-error-container font-label text-label-md transition-colors duration-state-change ease-state-change">
+          <i data-lucide="log-out" class="w-4 h-4" aria-hidden="true"></i>
+          <span data-design-text-token="label-md">Log Out</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- RIGHT WORKSPACE COLUMN -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+      <!-- TOP HEADER -->
+      <header class="sticky top-0 z-30 w-full bg-surface border-b border-outline-variant">
+        <div class="px-gutter-md lg:px-gutter-lg h-16 flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <button id="mobile-menu-btn" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-nav-drawer" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-DEFAULT text-navy-blue hover:bg-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <i data-lucide="menu" class="w-5 h-5" aria-hidden="true"></i>
+            </button>
+
+            <div class="flex items-center gap-gutter-sm">
+              <div class="lg:hidden w-8 h-8 rounded-DEFAULT bg-navy-blue text-on-primary flex items-center justify-center shadow-sm shrink-0" aria-hidden="true">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2c-3.3 0-6 2.6-6 5.8 0 3.7 4.2 7.8 5.5 9a.7.7 0 0 0 1 0c1.3-1.2 5.5-5.3 5.5-9C18 4.6 15.3 2 12 2Z"></path>
+                  <rect x="8.5" y="5.5" width="7" height="5" rx="1.2" fill="currentColor" fill-opacity="0.15"></rect>
+                  <path d="M5 20.5h14" stroke-dasharray="2 2"></path>
+                </svg>
+              </div>
+              <span class="font-headline text-title-md text-navy-blue" data-design-text-token="title-md">SmartRide Admin Portal</span>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-gutter-sm">
+            <span class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">
+              PESCE Mandya
+            </span>
+
+            <a href="../login/SmartRideLogin.html" aria-label="Log out of Admin Portal" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-DEFAULT text-on-surface-variant hover:text-navy-blue hover:bg-surface-container">
+              <i data-lucide="log-out" class="w-4 h-4" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Mobile Collapsible Navigation Drawer -->
+        <nav id="mobile-nav-drawer" aria-label="Mobile Admin Navigation" class="hidden lg:hidden border-t border-outline-variant bg-surface px-gutter-md py-gutter-sm flex-col gap-1">
+          <a href="../admin-dashboard/AdminDashboard.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container font-label text-label-md">
+            <i data-lucide="layout-dashboard" class="w-4 h-4" aria-hidden="true"></i>
+            <span data-design-text-token="label-md">Dashboard</span>
+          </a>
+          <a href="../admin-live-operations/AdminLiveOperations.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container font-label text-label-md">
+            <i data-lucide="radio" class="w-4 h-4" aria-hidden="true"></i>
+            <span data-design-text-token="label-md">Live Operations</span>
+          </a>
+          <a href="../admin-manage-buses/AdminManageBuses.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container font-label text-label-md">
+            <i data-lucide="bus-front" class="w-4 h-4" aria-hidden="true"></i>
+            <span data-design-text-token="label-md">Manage Buses</span>
+          </a>
+          <a href="../admin-manage-drivers/AdminManageDrivers.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container font-label text-label-md">
+            <i data-lucide="users" class="w-4 h-4" aria-hidden="true"></i>
+            <span data-design-text-token="label-md">Manage Drivers</span>
+          </a>
+          <a href="../admin-manage-students/AdminManageStudents.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container font-label text-label-md">
+            <i data-lucide="graduation-cap" class="w-4 h-4" aria-hidden="true"></i>
+            <span data-design-text-token="label-md">Manage Students</span>
+          </a>
+          <a href="../admin-dispatch-management/AdminDispatchManagement.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container font-label text-label-md">
+            <i data-lucide="route" class="w-4 h-4" aria-hidden="true"></i>
+            <span data-design-text-token="label-md">Dispatch Management</span>
+          </a>
+          <a href="../admin-notifications/AdminNotifications.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container font-label text-label-md">
+            <i data-lucide="bell" class="w-4 h-4" aria-hidden="true"></i>
+            <span data-design-text-token="label-md">Notifications &amp; Alerts</span>
+          </a>
+          <a href="#settings-content" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-md bg-primary-container/70 text-navy-blue font-label text-label-md">
+            <i data-lucide="settings" class="w-4 h-4 text-accent-blue" aria-hidden="true"></i>
+            <span data-design-text-token="label-md">Settings</span>
+          </a>
+        </nav>
+      </header>
+
+      <!-- MAIN CONTENT -->
+      <main id="settings-content" class="flex-1 w-full max-w-5xl mx-auto px-gutter-md lg:px-gutter-lg py-gutter-lg flex flex-col gap-gutter-lg">
+
+        <!-- Page Header -->
+        <div class="flex flex-col gap-1">
+          <h1 class="font-headline text-headline-lg-mobile text-navy-blue" data-design-text-token="headline-lg-mobile">Settings</h1>
+          <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">PES College of Engineering, Mandya — Admin Account, Alerts &amp; Portal Preferences</p>
+        </div>
+
+        <!-- Inline Feedback Banner (Hidden by default) -->
+        <div id="settings-toast" role="status" aria-live="polite" class="hidden rounded-md border border-success/30 bg-success-container px-gutter-md py-3 flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm text-on-success-container">
+            <i data-lucide="check-circle-2" class="w-5 h-5 text-success shrink-0" aria-hidden="true"></i>
+            <span id="settings-toast-text" class="font-label text-label-md" data-design-text-token="label-md">Settings saved.</span>
+          </div>
+          <button type="button" id="dismiss-toast-btn" aria-label="Dismiss message" class="text-on-success-container hover:opacity-75 p-1">
+            <i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i>
+          </button>
+        </div>
+
+        <!-- TOP 2-COLUMN GRID: Admin Profile & Change Password -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-lg items-stretch">
+
+          <!-- 1. ADMIN PROFILE -->
+          <section aria-labelledby="admin-profile-heading" class="rounded-lg border border-outline-variant bg-surface p-gutter-md lg:p-gutter-lg shadow-[0_10px_30px_-10px_rgba(23,50,77,0.08)] flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-sm">
+                  <div class="w-10 h-10 rounded-full bg-primary-container text-on-primary-container border border-primary/20 flex items-center justify-center font-headline text-title-md shrink-0" aria-hidden="true">
+                    TA
+                  </div>
+                  <div class="flex flex-col">
+                    <h2 id="admin-profile-heading" class="font-headline text-title-lg text-navy-blue" data-design-text-token="title-lg">Admin Profile</h2>
+                    <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Your portal identity and contact email</span>
+                  </div>
+                </div>
+              </div>
+
+              <form id="profile-form" class="flex flex-col gap-gutter-md">
+                <div class="flex flex-col gap-1.5">
+                  <label for="admin-name" class="font-label text-label-md text-navy-blue" data-design-text-token="label-md">Full Name</label>
+                  <input id="admin-name" type="text" value="Ramesh Gowda" class="w-full min-h-11 px-3 py-2 rounded-md border border-outline-variant bg-surface text-on-surface font-body text-body-md focus:border-primary focus:ring-2 focus:ring-primary/20">
+                </div>
+
+                <div class="flex flex-col gap-1.5">
+                  <label for="admin-email" class="font-label text-label-md text-navy-blue" data-design-text-token="label-md">College Email</label>
+                  <input id="admin-email" type="email" value="transport.admin@pesce.ac.in" class="w-full min-h-11 px-3 py-2 rounded-md border border-outline-variant bg-surface text-on-surface font-body text-body-md focus:border-primary focus:ring-2 focus:ring-primary/20">
+                </div>
+
+                <div class="flex flex-col gap-1.5">
+                  <label for="admin-role" class="font-label text-label-md text-navy-blue" data-design-text-token="label-md">Role</label>
+                  <input id="admin-role" type="text" value="Transport Administrator" readonly class="w-full min-h-11 px-3 py-2 rounded-md border border-outline-variant bg-surface-container-low text-on-surface-variant font-body text-body-md cursor-default">
+                </div>
+
+                <div class="pt-1 flex justify-end">
+                  <button type="submit" class="min-h-10 inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2 rounded-md bg-primary text-on-primary hover:bg-navy-blue font-label text-label-lg transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                    <span data-design-text-token="label-lg">Save Profile</span>
+                  </button>
+                </div>
+              </form>
+            </div>
+          </section>
+
+          <!-- 2. CHANGE PASSWORD -->
+          <section aria-labelledby="change-password-heading" class="rounded-lg border border-outline-variant bg-surface p-gutter-md lg:p-gutter-lg shadow-[0_10px_30px_-10px_rgba(23,50,77,0.08)] flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-md">
+              <div class="flex items-center gap-gutter-sm">
+                <div class="w-10 h-10 rounded-md bg-primary-container text-accent-blue flex items-center justify-center shrink-0" aria-hidden="true">
+                  <i data-lucide="lock" class="w-5 h-5"></i>
+                </div>
+                <div class="flex flex-col">
+                  <h2 id="change-password-heading" class="font-headline text-title-lg text-navy-blue" data-design-text-token="title-lg">Change Password</h2>
+                  <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Update your admin portal login password</span>
+                </div>
+              </div>
+
+              <form id="password-form" class="flex flex-col gap-gutter-md">
+                <div class="flex flex-col gap-1.5">
+                  <label for="current-password" class="font-label text-label-md text-navy-blue" data-design-text-token="label-md">Current Password</label>
+                  <input id="current-password" type="password" placeholder="Enter current password" class="w-full min-h-11 px-3 py-2 rounded-md border border-outline-variant bg-surface text-on-surface font-body text-body-md focus:border-primary focus:ring-2 focus:ring-primary/20">
+                </div>
+
+                <div class="flex flex-col gap-1.5">
+                  <label for="new-password" class="font-label text-label-md text-navy-blue" data-design-text-token="label-md">New Password</label>
+                  <input id="new-password" type="password" placeholder="Minimum 8 characters" class="w-full min-h-11 px-3 py-2 rounded-md border border-outline-variant bg-surface text-on-surface font-body text-body-md focus:border-primary focus:ring-2 focus:ring-primary/20">
+                </div>
+
+                <div class="flex flex-col gap-1.5">
+                  <label for="confirm-password" class="font-label text-label-md text-navy-blue" data-design-text-token="label-md">Confirm New Password</label>
+                  <input id="confirm-password" type="password" placeholder="Re-enter new password" class="w-full min-h-11 px-3 py-2 rounded-md border border-outline-variant bg-surface text-on-surface font-body text-body-md focus:border-primary focus:ring-2 focus:ring-primary/20">
+                </div>
+
+                <div class="pt-1 flex justify-end">
+                  <button type="submit" class="min-h-10 inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2 rounded-md border border-outline-variant bg-surface text-navy-blue hover:bg-surface-container font-label text-label-lg transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                    <span data-design-text-token="label-lg">Update Password</span>
+                  </button>
+                </div>
+              </form>
+            </div>
+          </section>
+
+        </div>
+
+        <!-- 3. NOTIFICATION PREFERENCES -->
+        <section aria-labelledby="notification-prefs-heading" class="rounded-lg border border-outline-variant bg-surface p-gutter-md lg:p-gutter-lg shadow-[0_10px_30px_-10px_rgba(23,50,77,0.08)] flex flex-col gap-gutter-md">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <div class="w-10 h-10 rounded-md bg-primary-container text-accent-blue flex items-center justify-center shrink-0" aria-hidden="true">
+                <i data-lucide="bell-ring" class="w-5 h-5"></i>
+              </div>
+              <div class="flex flex-col">
+                <h2 id="notification-prefs-heading" class="font-headline text-title-lg text-navy-blue" data-design-text-token="title-lg">Notification Preferences</h2>
+                <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Choose which operational alerts appear in your portal feed</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="divide-y divide-outline-variant border-t border-outline-variant">
+            <!-- Bus Full Alerts -->
+            <div class="py-gutter-md flex items-center justify-between gap-gutter-md">
+              <div class="flex flex-col gap-0.5">
+                <label for="pref-bus-full" class="font-label text-label-lg text-navy-blue cursor-pointer" data-design-text-token="label-lg">Bus Full Alerts</label>
+                <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Notify immediately when a driver marks an active bus as Full.</p>
+              </div>
+              <input id="pref-bus-full" type="checkbox" checked class="w-5 h-5 rounded-sm border-outline text-primary focus:ring-primary cursor-pointer shrink-0">
+            </div>
+
+            <!-- High Student Demand -->
+            <div class="py-gutter-md flex items-center justify-between gap-gutter-md">
+              <div class="flex flex-col gap-0.5">
+                <label for="pref-high-demand" class="font-label text-label-lg text-navy-blue cursor-pointer" data-design-text-token="label-lg">High Student Demand Alerts</label>
+                <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Alert when waiting students exceed capacity at KSRTC Bus Stand or Park / Court Stop.</p>
+              </div>
+              <input id="pref-high-demand" type="checkbox" checked class="w-5 h-5 rounded-sm border-outline text-primary focus:ring-primary cursor-pointer shrink-0">
+            </div>
+
+            <!-- Dispatch Recommendations -->
+            <div class="pt-gutter-md flex items-center justify-between gap-gutter-md">
+              <div class="flex flex-col gap-0.5">
+                <label for="pref-dispatch-rec" class="font-label text-label-lg text-navy-blue cursor-pointer" data-design-text-token="label-lg">Dispatch Recommendations</label>
+                <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Notify when an extra standby bus is recommended for admin approval.</p>
+              </div>
+              <input id="pref-dispatch-rec" type="checkbox" checked class="w-5 h-5 rounded-sm border-outline text-primary focus:ring-primary cursor-pointer shrink-0">
+            </div>
+          </div>
+        </section>
+
+        <!-- BOTTOM 2-COLUMN GRID: College & Pickup Stops + System Preferences -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-lg items-stretch">
+
+          <!-- 4. COLLEGE INFORMATION & PICKUP STOPS -->
+          <section aria-labelledby="college-info-heading" class="rounded-lg border border-outline-variant bg-surface p-gutter-md lg:p-gutter-lg shadow-[0_10px_30px_-10px_rgba(23,50,77,0.08)] flex flex-col gap-gutter-md">
+            <div class="flex items-center gap-gutter-sm">
+              <div class="w-10 h-10 rounded-md bg-primary-container text-accent-blue flex items-center justify-center shrink-0" aria-hidden="true">
+                <i data-lucide="building-2" class="w-5 h-5"></i>
+              </div>
+              <div class="flex flex-col">
+                <h2 id="college-info-heading" class="font-headline text-title-lg text-navy-blue" data-design-text-token="title-lg">College &amp; Pickup Stops</h2>
+                <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Institution details and official commute stops</span>
+              </div>
+            </div>
+
+            <div class="rounded-md bg-surface-container-low border border-outline-variant p-gutter-md flex flex-col gap-1">
+              <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Institution</span>
+              <span class="font-headline text-title-md text-navy-blue" data-design-text-token="title-md">PES College of Engineering, Mandya</span>
+              <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">K.V. Shankaragowda Road, Mandya, Karnataka 571401</span>
+            </div>
+
+            <div class="flex flex-col gap-gutter-sm">
+              <span class="font-label text-label-md text-navy-blue" data-design-text-token="label-md">Official Pickup Stops</span>
+
+              <div class="flex items-center justify-between gap-gutter-sm rounded-md border border-outline-variant px-gutter-md py-3 bg-surface">
+                <div class="flex items-center gap-gutter-sm">
+                  <i data-lucide="map-pin" class="w-4 h-4 text-accent-blue shrink-0" aria-hidden="true"></i>
+                  <span class="font-label text-label-md text-navy-blue" data-design-text-token="label-md">KSRTC Bus Stand</span>
+                </div>
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm" data-design-text-token="label-sm">Active Stop</span>
+              </div>
+
+              <div class="flex items-center justify-between gap-gutter-sm rounded-md border border-outline-variant px-gutter-md py-3 bg-surface">
+                <div class="flex items-center gap-gutter-sm">
+                  <i data-lucide="map-pin" class="w-4 h-4 text-accent-blue shrink-0" aria-hidden="true"></i>
+                  <span class="font-label text-label-md text-navy-blue" data-design-text-token="label-md">Park / Court Stop</span>
+                </div>
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm" data-design-text-token="label-sm">Active Stop</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- 5. SYSTEM PREFERENCES & LOGOUT -->
+          <section aria-labelledby="system-prefs-heading" class="rounded-lg border border-outline-variant bg-surface p-gutter-md lg:p-gutter-lg shadow-[0_10px_30px_-10px_rgba(23,50,77,0.08)] flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-md">
+              <div class="flex items-center gap-gutter-sm">
+                <div class="w-10 h-10 rounded-md bg-primary-container text-accent-blue flex items-center justify-center shrink-0" aria-hidden="true">
+                  <i data-lucide="sliders-horizontal" class="w-5 h-5"></i>
+                </div>
+                <div class="flex flex-col">
+                  <h2 id="system-prefs-heading" class="font-headline text-title-lg text-navy-blue" data-design-text-token="title-lg">System Preferences</h2>
+                  <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Portal refresh behaviour and session controls</span>
+                </div>
+              </div>
+
+              <div class="divide-y divide-outline-variant border-t border-outline-variant">
+                <div class="py-gutter-md flex items-center justify-between gap-gutter-md">
+                  <div class="flex flex-col gap-0.5">
+                    <label for="sys-auto-refresh" class="font-label text-label-md text-navy-blue cursor-pointer" data-design-text-token="label-md">Auto-Refresh Live Operations</label>
+                    <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Update bus positions and stop counts every 15 seconds.</p>
+                  </div>
+                  <input id="sys-auto-refresh" type="checkbox" checked class="w-5 h-5 rounded-sm border-outline text-primary focus:ring-primary cursor-pointer shrink-0">
+                </div>
+
+                <div class="py-gutter-md flex items-center justify-between gap-gutter-md">
+                  <div class="flex flex-col gap-0.5">
+                    <label for="sys-sound-alerts" class="font-label text-label-md text-navy-blue cursor-pointer" data-design-text-token="label-md">High-Priority Alert Tone</label>
+                    <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Play a subtle chime when a bus is marked Full.</p>
+                  </div>
+                  <input id="sys-sound-alerts" type="checkbox" class="w-5 h-5 rounded-sm border-outline text-primary focus:ring-primary cursor-pointer shrink-0">
+                </div>
+              </div>
+            </div>
+
+            <!-- Isolated Logout Block -->
+            <div class="pt-gutter-md border-t border-outline-variant flex flex-col sm:flex-row sm:items-center sm:justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-0.5">
+                <span class="font-label text-label-md text-navy-blue" data-design-text-token="label-md">Admin Session</span>
+                <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Sign out of SmartRide Admin Portal on this device.</span>
+              </div>
+              <a href="../login/SmartRideLogin.html" class="min-h-10 inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2 rounded-md border border-error/40 bg-error-container text-on-error-container hover:bg-error hover:text-on-error font-label text-label-lg transition-colors duration-state-change ease-state-change shrink-0">
+                <i data-lucide="log-out" class="w-4 h-4" aria-hidden="true"></i>
+                <span data-design-text-token="label-lg">Log Out</span>
+              </a>
+            </div>
+          </section>
+
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <script>
+    if (window.lucide) {
+      window.lucide.createIcons();
+    }
+
+    // Mobile drawer toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileNavDrawer = document.getElementById('mobile-nav-drawer');
+    if (mobileMenuBtn && mobileNavDrawer) {
+      mobileMenuBtn.addEventListener('click', () => {
+        const isHidden = mobileNavDrawer.classList.contains('hidden');
+        mobileNavDrawer.classList.toggle('hidden', !isHidden);
+        mobileNavDrawer.classList.toggle('flex', isHidden);
+        mobileMenuBtn.setAttribute('aria-expanded', String(isHidden));
+      });
+    }
+
+    // Toast feedback helper
+    const toast = document.getElementById('settings-toast');
+    const toastText = document.getElementById('settings-toast-text');
+    const dismissToastBtn = document.getElementById('dismiss-toast-btn');
+
+    function showToast(message) {
+      if (!toast || !toastText) return;
+      toastText.textContent = message;
+      toast.classList.remove('hidden');
+    }
+
+    if (dismissToastBtn && toast) {
+      dismissToastBtn.addEventListener('click', () => {
+        toast.classList.add('hidden');
+      });
+    }
+
+    const profileForm = document.getElementById('profile-form');
+    if (profileForm) {
+      profileForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        showToast('Admin profile details updated.');
+      });
+    }
+
+    const passwordForm = document.getElementById('password-form');
+    if (passwordForm) {
+      passwordForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        passwordForm.reset();
+        showToast('Admin password updated successfully.');
+      });
+    }
+
+    document.querySelectorAll('input[type="checkbox"]').forEach((checkbox) => {
+      checkbox.addEventListener('change', () => {
+        showToast('Preference saved.');
+      });
+    });
+  </script>
+
+
+</body></html>

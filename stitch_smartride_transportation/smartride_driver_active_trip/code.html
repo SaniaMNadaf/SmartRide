@@ -1,0 +1,486 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Active Trip — SmartRide Driver</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'navy-blue': '#17324D',
+        'accent-blue': '#2878B5',
+        'canvas-bg': '#F7F9FC',
+        'primary': '#2878B5',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E8F1FF',
+        'on-primary-container': '#003354',
+        'secondary': '#17324D',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#D1E4FF',
+        'on-secondary-container': '#17324D',
+        'surface': '#FFFFFF',
+        'surface-container-low': '#F7F9FC',
+        'surface-container': '#EEF1F8',
+        'surface-container-high': '#E0E2EA',
+        'on-surface': '#17324D',
+        'on-surface-variant': '#43474D',
+        'outline': '#74777E',
+        'outline-variant': '#D5DAE2',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#BF0715',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#690005',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.025em', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.015em', fontWeight: '700' }],
+        'headline-md': ['26px', { lineHeight: '32px', letterSpacing: '-0.015em', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '-0.005em', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0em', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0em', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.01em', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0em', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-canvas-bg text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container overflow-x-hidden">
+
+  <div class="min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- COMPACT TOP HEADER -->
+    <header class="sticky top-0 z-40 w-full bg-surface border-b border-outline-variant">
+      <div class="px-gutter-md h-14 flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm">
+          <div class="w-8 h-8 rounded-DEFAULT bg-navy-blue text-on-primary flex items-center justify-center shadow-sm shrink-0" aria-hidden="true">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2c-3.3 0-6 2.6-6 5.8 0 3.7 4.2 7.8 5.5 9a.7.7 0 0 0 1 0c1.3-1.2 5.5-5.3 5.5-9C18 4.6 15.3 2 12 2Z"></path>
+              <rect x="8.5" y="5.5" width="7" height="5" rx="1.2" fill="currentColor" fill-opacity="0.15"></rect>
+              <path d="M5 20.5h14" stroke-dasharray="2 2"></path>
+            </svg>
+          </div>
+          <h1 class="font-headline text-title-md text-navy-blue" data-design-text-token="title-md">Active Trip</h1>
+        </div>
+
+        <span id="header-trip-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm shrink-0">
+          <span id="header-trip-dot" class="w-2 h-2 rounded-full bg-success" aria-hidden="true"></span>
+          <span id="header-trip-label" data-design-text-token="label-sm">Active</span>
+        </span>
+      </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="flex-1 w-full px-gutter-md py-gutter-md pb-24 flex flex-col gap-gutter-md">
+
+      <!-- GPS Tracking Active Indicator & Bus Strip -->
+      <section aria-label="GPS and Vehicle Status" class="bg-surface rounded-lg border border-outline-variant px-gutter-md py-3 shadow-[0_4px_14px_-6px_rgba(23,50,77,0.06)] flex items-center justify-between gap-gutter-sm">
+        <div id="gps-indicator" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm shrink-0">
+          <i data-lucide="radio" class="w-3.5 h-3.5 text-success" aria-hidden="true"></i>
+          <span id="gps-indicator-label" data-design-text-token="label-sm">GPS Tracking Active</span>
+        </div>
+
+        <div class="flex items-center gap-1.5">
+          <span class="font-mono text-mono-sm text-navy-blue tabular-nums" data-design-text-token="mono-sm">BUS-104</span>
+          <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">•</span>
+          <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">KA-11-F-2048</span>
+        </div>
+      </section>
+
+      <!-- LARGE LIVE ROUTE MAP -->
+      <section aria-label="Live Route Map" class="relative w-full rounded-lg border border-outline-variant bg-surface shadow-[0_8px_24px_-10px_rgba(23,50,77,0.08)] overflow-hidden">
+
+        <!-- Map Speed Overlay (Top Left) -->
+        <div class="absolute top-3 left-3 z-10 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-DEFAULT bg-surface border border-outline-variant shadow-sm">
+          <i data-lucide="navigation" class="w-3.5 h-3.5 text-accent-blue" aria-hidden="true"></i>
+          <span class="font-mono text-mono-sm text-navy-blue tabular-nums" data-design-text-token="mono-sm">BUS-104 • 32 km/h</span>
+        </div>
+
+        <!-- Map Zoom & Recenter Controls (Top Right) -->
+        <div class="absolute top-3 right-3 z-10 flex flex-col gap-1 bg-surface border border-outline-variant rounded-DEFAULT p-1 shadow-sm">
+          <button id="map-zoom-in" type="button" aria-label="Zoom in map" class="w-8 h-8 flex items-center justify-center rounded-sm text-navy-blue hover:bg-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <i data-lucide="plus" class="w-4 h-4" aria-hidden="true"></i>
+          </button>
+          <div class="h-px bg-outline-variant"></div>
+          <button id="map-zoom-out" type="button" aria-label="Zoom out map" class="w-8 h-8 flex items-center justify-center rounded-sm text-navy-blue hover:bg-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <i data-lucide="minus" class="w-4 h-4" aria-hidden="true"></i>
+          </button>
+          <div class="h-px bg-outline-variant"></div>
+          <button id="map-recenter" type="button" aria-label="Center map on live bus" class="w-8 h-8 flex items-center justify-center rounded-sm text-accent-blue hover:bg-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <i data-lucide="locate-fixed" class="w-4 h-4" aria-hidden="true"></i>
+          </button>
+        </div>
+
+        <!-- Interactive SVG Transit Map (KSRTC Bus Stand -> Park / Court Stop -> PES College of Engineering, Mandya) -->
+        <div id="map-viewport" class="w-full h-80 bg-canvas-bg overflow-hidden flex items-center justify-center">
+          <svg id="route-map-svg" viewBox="0 0 360 320" class="w-full h-full transition-transform duration-surface-enter ease-surface-enter" role="img" aria-label="Live route map from KSRTC Bus Stand through Park / Court Stop to PES College of Engineering, Mandya">
+            <!-- Base Map Canvas -->
+            <rect width="360" height="320" fill="#F7F9FC"></rect>
+
+            <!-- City & Campus Blocks -->
+            <rect x="20" y="20" width="96" height="58" rx="8" fill="#EEF1F8"></rect>
+            <rect x="136" y="20" width="96" height="50" rx="8" fill="#EEF1F8"></rect>
+            <rect x="252" y="20" width="88" height="72" rx="8" fill="#E8F1FF"></rect>
+            <rect x="24" y="96" width="84" height="74" rx="8" fill="#EEF1F8"></rect>
+            <rect x="132" y="90" width="102" height="62" rx="8" fill="#EEF1F8"></rect>
+            <rect x="254" y="112" width="86" height="76" rx="8" fill="#EEF1F8"></rect>
+            <rect x="22" y="190" width="98" height="64" rx="8" fill="#EEF1F8"></rect>
+            <rect x="142" y="172" width="94" height="72" rx="8" fill="#EEF1F8"></rect>
+            <rect x="254" y="204" width="86" height="86" rx="8" fill="#EEF1F8"></rect>
+            <rect x="24" y="268" width="210" height="36" rx="8" fill="#EEF1F8"></rect>
+
+            <!-- Road Grid -->
+            <path d="M0 84 H360 M0 162 H360 M0 256 H360 M124 0 V320 M244 0 V320" stroke="#E0E2EA" stroke-width="6" fill="none"></path>
+            <path d="M0 84 H360 M0 162 H360 M0 256 H360 M124 0 V320 M244 0 V320" stroke="#FFFFFF" stroke-width="2" fill="none"></path>
+
+            <!-- Completed Route Segment (KSRTC Bus Stand -> Live Bus Position) -->
+            <path d="M68 264 C68 214, 124 214, 124 184" stroke="#17324D" stroke-width="6" stroke-linecap="round" fill="none"></path>
+
+            <!-- Upcoming Route Segment (Live Bus Position -> Park / Court Stop -> PES College, Mandya) -->
+            <path d="M124 184 L124 154 C124 124, 186 124, 186 98 C186 72, 244 72, 244 48" stroke="#2878B5" stroke-width="5" stroke-linecap="round" stroke-dasharray="8 6" fill="none"></path>
+
+            <!-- STOP 1 (Current Stop): KSRTC Bus Stand -->
+            <g transform="translate(68, 264)">
+              <circle r="14" fill="#2878B5" fill-opacity="0.16"></circle>
+              <circle r="10" fill="#FFFFFF" stroke="#17324D" stroke-width="3"></circle>
+              <circle r="4" fill="#17324D"></circle>
+              <rect x="-52" y="14" width="112" height="24" rx="6" fill="#17324D"></rect>
+              <text x="4" y="30" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#FFFFFF">KSRTC Bus Stand</text>
+            </g>
+
+            <!-- STOP 2 (Next Stop): Park / Court Stop -->
+            <g transform="translate(186, 106)">
+              <circle r="14" fill="#2878B5" fill-opacity="0.16"></circle>
+              <circle r="10" fill="#FFFFFF" stroke="#2878B5" stroke-width="3"></circle>
+              <circle r="4" fill="#2878B5"></circle>
+              <rect x="-126" y="-12" width="112" height="24" rx="6" fill="#FFFFFF" stroke="#2878B5" stroke-width="1.5"></rect>
+              <text x="-70" y="4" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#17324D">Park / Court Stop</text>
+            </g>
+
+            <!-- DESTINATION: PES College, Mandya -->
+            <g transform="translate(244, 48)">
+              <circle r="13" fill="#17324D"></circle>
+              <rect x="-4.5" y="-4.5" width="9" height="9" rx="1.5" fill="#FFFFFF"></rect>
+              <rect x="-66" y="16" width="132" height="24" rx="6" fill="#17324D"></rect>
+              <text x="0" y="32" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#FFFFFF">PES College, Mandya</text>
+            </g>
+
+            <!-- LIVE BUS MARKER -->
+            <g transform="translate(124, 184)">
+              <circle r="22" fill="#2878B5" fill-opacity="0.18"></circle>
+              <circle r="14" fill="#2878B5" stroke="#FFFFFF" stroke-width="3"></circle>
+              <rect x="-6" y="-6" width="12" height="10" rx="2" fill="#FFFFFF"></rect>
+              <rect x="-4.5" y="-4" width="9" height="4" rx="0.8" fill="#2878B5"></rect>
+              <circle cx="-3.5" cy="2" r="1" fill="#2878B5"></circle>
+              <circle cx="3.5" cy="2" r="1" fill="#2878B5"></circle>
+              <rect x="18" y="-13" width="94" height="26" rx="7" fill="#17324D"></rect>
+              <text x="65" y="4" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#FFFFFF">BUS-104 • Live</text>
+            </g>
+          </svg>
+        </div>
+      </section>
+
+      <!-- ROUTE PROGRESS: CURRENT STOP & NEXT STOP -->
+      <!-- COMPONENT: card-elevated -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full bg-surface rounded-lg border border-outline-variant p-gutter-md shadow-[0_8px_24px_-10px_rgba(23,50,77,0.08)] flex flex-col gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Assigned Route</span>
+          <h2 class="font-headline text-title-md text-navy-blue leading-snug" data-design-text-token="title-md">
+            KSRTC Bus Stand → Park / Court Stop → PES College of Engineering, Mandya
+          </h2>
+        </div>
+
+        <!-- Stop-by-Stop Highlights -->
+        <div class="flex flex-col gap-gutter-sm">
+          <!-- Current Stop -->
+          <div class="rounded-md bg-primary-container/50 border border-accent-blue/30 p-gutter-sm flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="w-3 h-3 rounded-full bg-navy-blue shrink-0" aria-hidden="true"></span>
+              <div class="flex flex-col">
+                <span class="font-title text-title-md text-navy-blue" data-design-text-token="title-md">KSRTC Bus Stand</span>
+                <span class="font-body text-body-sm text-on-primary-container" data-design-text-token="body-sm">Departed 08:05 AM</span>
+              </div>
+            </div>
+            <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-navy-blue text-on-primary font-label text-label-sm shrink-0" data-design-text-token="label-sm">Current Stop</span>
+          </div>
+
+          <!-- Next Stop -->
+          <div class="rounded-md bg-surface-container-low border border-accent-blue p-gutter-sm flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="w-3 h-3 rounded-full bg-accent-blue shrink-0" aria-hidden="true"></span>
+              <div class="flex flex-col">
+                <span class="font-title text-title-md text-navy-blue" data-design-text-token="title-md">Park / Court Stop</span>
+                <span class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">ETA 6 min • 08:15 AM</span>
+              </div>
+            </div>
+            <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm shrink-0" data-design-text-token="label-sm">Next Stop</span>
+          </div>
+
+          <!-- Destination -->
+          <div class="rounded-md bg-surface border border-outline-variant p-gutter-sm flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <i data-lucide="graduation-cap" class="w-4 h-4 text-navy-blue shrink-0" aria-hidden="true"></i>
+              <div class="flex flex-col">
+                <span class="font-label text-label-lg text-navy-blue" data-design-text-token="label-lg">PES College of Engineering, Mandya</span>
+                <span class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">Arrival 08:30 AM</span>
+              </div>
+            </div>
+            <span class="font-label text-label-sm text-on-surface-variant shrink-0" data-design-text-token="label-sm">Destination</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- LIVE STUDENT PICKUP COUNTS AT BOTH STOPS -->
+      <section aria-label="Live Student Pickup Counts" class="flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline text-title-md text-navy-blue" data-design-text-token="title-md">Student Pickup Counts</h2>
+          <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Live check-ins</span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-gutter-sm items-stretch">
+          <article class="h-full bg-surface rounded-lg border border-outline-variant p-gutter-md shadow-[0_4px_12px_-4px_rgba(23,50,77,0.05)] flex flex-col justify-between gap-gutter-sm">
+            <div class="flex items-center gap-1.5">
+              <i data-lucide="map-pin" class="w-4 h-4 text-accent-blue shrink-0" aria-hidden="true"></i>
+              <span class="font-label text-label-md text-navy-blue" data-design-text-token="label-md">KSRTC Bus Stand</span>
+            </div>
+            <div class="flex items-baseline gap-1.5">
+              <span class="font-headline text-headline-md text-navy-blue tabular-nums" data-design-text-token="headline-md">18</span>
+              <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">students</span>
+            </div>
+          </article>
+
+          <article class="h-full bg-surface rounded-lg border border-outline-variant p-gutter-md shadow-[0_4px_12px_-4px_rgba(23,50,77,0.05)] flex flex-col justify-between gap-gutter-sm">
+            <div class="flex items-center gap-1.5">
+              <i data-lucide="map-pin" class="w-4 h-4 text-accent-blue shrink-0" aria-hidden="true"></i>
+              <span class="font-label text-label-md text-navy-blue" data-design-text-token="label-md">Park / Court Stop</span>
+            </div>
+            <div class="flex items-baseline gap-1.5">
+              <span class="font-headline text-headline-md text-navy-blue tabular-nums" data-design-text-token="headline-md">12</span>
+              <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">students</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- BUS STATUS QUICK TOGGLE (Full / Not Full) -->
+      <section aria-label="Bus Status" class="w-full bg-surface rounded-lg border border-outline-variant p-gutter-md shadow-[0_6px_20px_-8px_rgba(23,50,77,0.06)] flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <i data-lucide="bus-front" class="w-5 h-5 text-accent-blue shrink-0" aria-hidden="true"></i>
+            <h2 class="font-headline text-title-md text-navy-blue" data-design-text-token="title-md">Bus Status</h2>
+          </div>
+          <span id="capacity-status-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm shrink-0">
+            <span id="capacity-status-dot" class="w-2 h-2 rounded-full bg-success" aria-hidden="true"></span>
+            <span id="capacity-status-text" data-design-text-token="label-sm">Not Full</span>
+          </span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-gutter-sm" role="group" aria-label="Set bus status">
+          <button id="btn-not-full" type="button" aria-pressed="true" class="min-h-[48px] inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-3 rounded-md border-2 border-success bg-success-container text-on-success-container font-label text-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-success transition-colors duration-state-change ease-state-change">
+            <span class="w-2.5 h-2.5 rounded-full bg-success" aria-hidden="true"></span>
+            <span data-design-text-token="label-lg">Not Full</span>
+          </button>
+
+          <button id="btn-full" type="button" aria-pressed="false" class="min-h-[48px] inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-3 rounded-md border-2 border-outline-variant bg-surface text-on-surface-variant hover:border-error hover:text-error font-label text-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-error transition-colors duration-state-change ease-state-change">
+            <span class="w-2.5 h-2.5 rounded-full bg-error" aria-hidden="true"></span>
+            <span data-design-text-token="label-lg">Full</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- PROMINENT END TRIP BUTTON -->
+      <section aria-label="Trip Actions" class="flex flex-col gap-gutter-sm">
+        <button id="end-trip-btn" type="button" class="w-full min-h-[52px] inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3.5 rounded-md bg-error text-on-error font-label text-label-lg shadow-sm hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-error focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change">
+          <i data-lucide="square" class="w-4 h-4" aria-hidden="true"></i>
+          <span id="end-trip-label" data-design-text-token="label-lg">End Trip</span>
+        </button>
+
+        <div id="trip-ended-banner" class="hidden rounded-md bg-surface-container border border-outline-variant p-gutter-md flex-col gap-gutter-sm text-center">
+          <p class="font-title text-title-md text-navy-blue" data-design-text-token="title-md">Trip Ended</p>
+          <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">GPS tracking stopped for BUS-104. Return to Driver Dashboard when ready.</p>
+          <a href="../driver-dashboard/DriverDashboard.html" class="w-full min-h-[48px] inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-3 rounded-md bg-accent-blue text-on-primary font-label text-label-lg hover:bg-navy-blue transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">Back to Dashboard</span>
+          </a>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- FIXED MOBILE BOTTOM NAVIGATION BAR (3 Driver Tabs) -->
+    <nav aria-label="Driver Navigation" class="fixed bottom-0 inset-x-0 z-40 bg-surface border-t border-outline-variant px-gutter-sm py-1.5">
+      <div class="grid grid-cols-3 gap-gutter-xs max-w-md mx-auto">
+        <a href="../driver-dashboard/DriverDashboard.html" class="flex flex-col items-center justify-center gap-1 min-h-[48px] py-1.5 rounded-md text-on-surface-variant hover:text-navy-blue font-label text-label-sm">
+          <i data-lucide="layout-dashboard" class="w-5 h-5" aria-hidden="true"></i>
+          <span data-design-text-token="label-sm">Dashboard</span>
+        </a>
+        <a href="#top" aria-current="page" class="flex flex-col items-center justify-center gap-1 min-h-[48px] py-1.5 rounded-md bg-primary-container/60 text-navy-blue font-label text-label-sm">
+          <i data-lucide="navigation" class="w-5 h-5 text-accent-blue" aria-hidden="true"></i>
+          <span data-design-text-token="label-sm">Active Trip</span>
+        </a>
+        <a href="../login/SmartRideLogin.html" class="flex flex-col items-center justify-center gap-1 min-h-[48px] py-1.5 rounded-md text-on-surface-variant hover:text-navy-blue font-label text-label-sm">
+          <i data-lucide="user" class="w-5 h-5" aria-hidden="true"></i>
+          <span data-design-text-token="label-sm">Profile</span>
+        </a>
+      </div>
+    </nav>
+
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) {
+        lucide.createIcons();
+      }
+
+      const mapSvg = document.getElementById('route-map-svg');
+      const zoomInBtn = document.getElementById('map-zoom-in');
+      const zoomOutBtn = document.getElementById('map-zoom-out');
+      const recenterBtn = document.getElementById('map-recenter');
+      let scale = 1;
+
+      const applyScale = () => {
+        mapSvg.style.transform = `scale(${scale})`;
+      };
+
+      zoomInBtn.addEventListener('click', () => {
+        scale = Math.min(1.45, +(scale + 0.15).toFixed(2));
+        applyScale();
+      });
+
+      zoomOutBtn.addEventListener('click', () => {
+        scale = Math.max(0.9, +(scale - 0.15).toFixed(2));
+        applyScale();
+      });
+
+      recenterBtn.addEventListener('click', () => {
+        scale = 1;
+        applyScale();
+      });
+
+      const btnNotFull = document.getElementById('btn-not-full');
+      const btnFull = document.getElementById('btn-full');
+      const capBadge = document.getElementById('capacity-status-badge');
+      const capDot = document.getElementById('capacity-status-dot');
+      const capText = document.getElementById('capacity-status-text');
+
+      const setBusFull = (isFull) => {
+        btnNotFull.setAttribute('aria-pressed', String(!isFull));
+        btnFull.setAttribute('aria-pressed', String(isFull));
+
+        if (isFull) {
+          capText.textContent = 'Full';
+          capBadge.classList.remove('bg-success-container', 'text-on-success-container');
+          capBadge.classList.add('bg-error-container', 'text-on-error-container');
+          capDot.classList.remove('bg-success');
+          capDot.classList.add('bg-error');
+
+          btnFull.className = 'min-h-[48px] inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-3 rounded-md border-2 border-error bg-error-container text-on-error-container font-label text-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-error transition-colors duration-state-change ease-state-change';
+          btnNotFull.className = 'min-h-[48px] inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-3 rounded-md border-2 border-outline-variant bg-surface text-on-surface-variant hover:border-success hover:text-success font-label text-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-success transition-colors duration-state-change ease-state-change';
+        } else {
+          capText.textContent = 'Not Full';
+          capBadge.classList.remove('bg-error-container', 'text-on-error-container');
+          capBadge.classList.add('bg-success-container', 'text-on-success-container');
+          capDot.classList.remove('bg-error');
+          capDot.classList.add('bg-success');
+
+          btnNotFull.className = 'min-h-[48px] inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-3 rounded-md border-2 border-success bg-success-container text-on-success-container font-label text-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-success transition-colors duration-state-change ease-state-change';
+          btnFull.className = 'min-h-[48px] inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-3 rounded-md border-2 border-outline-variant bg-surface text-on-surface-variant hover:border-error hover:text-error font-label text-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-error transition-colors duration-state-change ease-state-change';
+        }
+      };
+
+      btnNotFull.addEventListener('click', () => setBusFull(false));
+      btnFull.addEventListener('click', () => setBusFull(true));
+
+      const endTripBtn = document.getElementById('end-trip-btn');
+      const tripEndedBanner = document.getElementById('trip-ended-banner');
+      const headerTripBadge = document.getElementById('header-trip-badge');
+      const headerTripDot = document.getElementById('header-trip-dot');
+      const headerTripLabel = document.getElementById('header-trip-label');
+      const gpsIndicator = document.getElementById('gps-indicator');
+      const gpsIndicatorLabel = document.getElementById('gps-indicator-label');
+
+      endTripBtn.addEventListener('click', () => {
+        endTripBtn.classList.add('hidden');
+        endTripBtn.classList.remove('inline-flex');
+        tripEndedBanner.classList.remove('hidden');
+        tripEndedBanner.classList.add('flex');
+
+        headerTripLabel.textContent = 'Ended';
+        headerTripBadge.classList.remove('bg-success-container', 'text-on-success-container');
+        headerTripBadge.classList.add('bg-surface-container', 'text-on-surface-variant');
+        headerTripDot.classList.remove('bg-success');
+        headerTripDot.classList.add('bg-outline');
+
+        gpsIndicatorLabel.textContent = 'GPS Tracking Stopped';
+        gpsIndicator.classList.remove('bg-success-container', 'text-on-success-container');
+        gpsIndicator.classList.add('bg-surface-container', 'text-on-surface-variant');
+      });
+    });
+  </script>
+
+
+
+</body></html>

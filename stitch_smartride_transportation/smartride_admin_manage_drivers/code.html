@@ -1,0 +1,679 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manage Drivers — SmartRide Admin</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'navy-blue': '#17324D',
+        'accent-blue': '#2878B5',
+        'canvas-bg': '#F7F9FC',
+        'primary': '#2878B5',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E8F1FF',
+        'on-primary-container': '#003354',
+        'secondary': '#17324D',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#D1E4FF',
+        'on-secondary-container': '#17324D',
+        'surface': '#FFFFFF',
+        'surface-container-low': '#F7F9FC',
+        'surface-container': '#EEF1F8',
+        'surface-container-high': '#E0E2EA',
+        'on-surface': '#17324D',
+        'on-surface-variant': '#43474D',
+        'outline': '#74777E',
+        'outline-variant': '#D5DAE2',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#BF0715',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#690005',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.025em', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.015em', fontWeight: '700' }],
+        'headline-md': ['26px', { lineHeight: '32px', letterSpacing: '-0.015em', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '-0.005em', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0em', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0em', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.01em', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0em', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-canvas-bg text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container overflow-x-hidden">
+
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- DESKTOP SIDEBAR NAVIGATION -->
+    <aside aria-label="Admin Navigation" class="hidden lg:flex lg:w-64 lg:shrink-0 lg:flex-col lg:justify-between bg-surface border-r border-outline-variant min-h-[1024px] sticky top-0" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-lg p-gutter-md">
+        <!-- Brand -->
+        <div class="flex items-center gap-gutter-sm px-2 py-1">
+          <div class="w-9 h-9 rounded-DEFAULT bg-navy-blue text-on-primary flex items-center justify-center shadow-sm shrink-0" aria-hidden="true">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2c-3.3 0-6 2.6-6 5.8 0 3.7 4.2 7.8 5.5 9a.7.7 0 0 0 1 0c1.3-1.2 5.5-5.3 5.5-9C18 4.6 15.3 2 12 2Z"></path>
+              <rect x="8.5" y="5.5" width="7" height="5" rx="1.2" fill="currentColor" fill-opacity="0.15"></rect>
+              <path d="M5 20.5h14" stroke-dasharray="2 2"></path>
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-md text-navy-blue" data-design-text-token="title-md">SmartRide</span>
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Admin Portal</span>
+          </div>
+        </div>
+
+        <!-- Primary Sidebar Links -->
+        <nav class="flex flex-col gap-1" aria-label="Operations">
+          <a href="../admin-dashboard/AdminDashboard.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container hover:text-navy-blue font-label text-label-md transition-colors duration-state-change ease-state-change">
+            <i data-lucide="layout-dashboard" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span data-design-text-token="label-md">Dashboard</span>
+          </a>
+          <a href="../admin-live-operations/AdminLiveOperations.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container hover:text-navy-blue font-label text-label-md transition-colors duration-state-change ease-state-change">
+            <i data-lucide="radio" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span data-design-text-token="label-md">Live Operations</span>
+          </a>
+          <a href="../admin-manage-buses/AdminManageBuses.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container hover:text-navy-blue font-label text-label-md transition-colors duration-state-change ease-state-change">
+            <i data-lucide="bus-front" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span data-design-text-token="label-md">Manage Buses</span>
+          </a>
+          <a href="#driver-directory" aria-current="page" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-md bg-primary-container/70 text-navy-blue font-label text-label-lg">
+            <i data-lucide="users" class="w-4 h-4 text-accent-blue shrink-0" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg">Manage Drivers</span>
+          </a>
+          <a href="../admin-dispatch-management/AdminDispatchManagement.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container hover:text-navy-blue font-label text-label-md transition-colors duration-state-change ease-state-change">
+            <i data-lucide="route" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span data-design-text-token="label-md">Dispatch Management</span>
+          </a>
+          <a href="../admin-dashboard/AdminDashboard.html#trip-history" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container hover:text-navy-blue font-label text-label-md transition-colors duration-state-change ease-state-change">
+            <i data-lucide="history" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span data-design-text-token="label-md">Trip History</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Admin Profile & Logout (Sidebar Footer) -->
+      <div class="p-gutter-md border-t border-outline-variant flex flex-col gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm px-2 py-1">
+          <div class="w-10 h-10 rounded-full bg-primary-container text-on-primary-container border border-primary/20 flex items-center justify-center font-headline text-label-lg shrink-0" aria-hidden="true">
+            TA
+          </div>
+          <div class="flex flex-col min-w-0">
+            <span class="font-label text-label-lg text-navy-blue truncate" data-design-text-token="label-lg">Transport Admin</span>
+            <span class="font-body text-body-sm text-on-surface-variant truncate" data-design-text-token="body-sm">PESCE Mandya</span>
+          </div>
+        </div>
+
+        <a href="../login/SmartRideLogin.html" class="w-full min-h-10 inline-flex items-center justify-center gap-gutter-xs px-3 py-2 rounded-md border border-outline-variant bg-surface text-error hover:bg-error-container font-label text-label-md transition-colors duration-state-change ease-state-change">
+          <i data-lucide="log-out" class="w-4 h-4" aria-hidden="true"></i>
+          <span data-design-text-token="label-md">Log Out</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- RIGHT WORKSPACE COLUMN -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+      <!-- TOP HEADER -->
+      <header class="sticky top-0 z-30 w-full bg-surface border-b border-outline-variant">
+        <div class="px-gutter-md lg:px-gutter-lg h-16 flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <button id="mobile-menu-btn" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-nav-drawer" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-DEFAULT text-navy-blue hover:bg-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <i data-lucide="menu" class="w-5 h-5" aria-hidden="true"></i>
+            </button>
+
+            <div class="flex items-center gap-gutter-sm">
+              <div class="lg:hidden w-8 h-8 rounded-DEFAULT bg-navy-blue text-on-primary flex items-center justify-center shadow-sm shrink-0" aria-hidden="true">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2c-3.3 0-6 2.6-6 5.8 0 3.7 4.2 7.8 5.5 9a.7.7 0 0 0 1 0c1.3-1.2 5.5-5.3 5.5-9C18 4.6 15.3 2 12 2Z"></path>
+                  <rect x="8.5" y="5.5" width="7" height="5" rx="1.2" fill="currentColor" fill-opacity="0.15"></rect>
+                  <path d="M5 20.5h14" stroke-dasharray="2 2"></path>
+                </svg>
+              </div>
+              <span class="font-headline text-title-md text-navy-blue" data-design-text-token="title-md">SmartRide Admin Portal</span>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-gutter-sm">
+            <span id="driver-count-pill" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm tabular-nums" data-design-text-token="label-sm">
+              5 Drivers Registered
+            </span>
+
+            <a href="../login/SmartRideLogin.html" aria-label="Log out of Admin Portal" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-DEFAULT text-on-surface-variant hover:text-navy-blue hover:bg-surface-container">
+              <i data-lucide="log-out" class="w-4 h-4" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Mobile Collapsible Navigation Drawer -->
+        <nav id="mobile-nav-drawer" aria-label="Mobile Admin Navigation" class="hidden lg:hidden border-t border-outline-variant bg-surface px-gutter-md py-gutter-sm flex-col gap-1">
+          <a href="../admin-dashboard/AdminDashboard.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container font-label text-label-md">
+            <i data-lucide="layout-dashboard" class="w-4 h-4" aria-hidden="true"></i>
+            <span data-design-text-token="label-md">Dashboard</span>
+          </a>
+          <a href="../admin-live-operations/AdminLiveOperations.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container font-label text-label-md">
+            <i data-lucide="radio" class="w-4 h-4" aria-hidden="true"></i>
+            <span data-design-text-token="label-md">Live Operations</span>
+          </a>
+          <a href="../admin-manage-buses/AdminManageBuses.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container font-label text-label-md">
+            <i data-lucide="bus-front" class="w-4 h-4" aria-hidden="true"></i>
+            <span data-design-text-token="label-md">Manage Buses</span>
+          </a>
+          <a href="#driver-directory" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-md bg-primary-container/70 text-navy-blue font-label text-label-md">
+            <i data-lucide="users" class="w-4 h-4 text-accent-blue" aria-hidden="true"></i>
+            <span data-design-text-token="label-md">Manage Drivers</span>
+          </a>
+          <a href="../admin-dispatch-management/AdminDispatchManagement.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container font-label text-label-md">
+            <i data-lucide="route" class="w-4 h-4" aria-hidden="true"></i>
+            <span data-design-text-token="label-md">Dispatch Management</span>
+          </a>
+          <a href="../admin-dashboard/AdminDashboard.html#trip-history" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container font-label text-label-md">
+            <i data-lucide="history" class="w-4 h-4" aria-hidden="true"></i>
+            <span data-design-text-token="label-md">Trip History</span>
+          </a>
+        </nav>
+      </header>
+
+      <!-- MAIN CONTENT -->
+      <main id="driver-directory" class="flex-1 w-full max-w-6xl mx-auto px-gutter-md lg:px-gutter-lg py-gutter-lg flex flex-col gap-gutter-lg">
+
+        <!-- Page Title + Prominent Add New Driver Button -->
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-gutter-md">
+          <div class="flex flex-col gap-1">
+            <h1 class="font-headline text-headline-lg-mobile text-navy-blue" data-design-text-token="headline-lg-mobile">Manage Drivers</h1>
+            <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">PES College of Engineering, Mandya — Driver Roster, Bus Assignments &amp; Credentials</p>
+          </div>
+
+          <button id="open-add-driver-btn" type="button" class="min-h-12 inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-md bg-accent-blue text-on-primary font-label text-label-lg shadow-sm hover:bg-navy-blue focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-blue focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change shrink-0">
+            <i data-lucide="user-plus" class="w-4 h-4" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg">Add New Driver</span>
+          </button>
+        </div>
+
+        <!-- ADD / EDIT DRIVER FORM PANEL -->
+        <section id="driver-form-panel" aria-label="Add or Edit Driver Form" class="hidden bg-surface rounded-lg border border-outline-variant p-gutter-md lg:p-gutter-lg shadow-[0_8px_24px_-10px_rgba(23,50,77,0.08)] flex-col gap-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <h2 id="driver-form-title" class="font-headline text-title-lg text-navy-blue" data-design-text-token="title-lg">Add New Driver</h2>
+            <button id="close-driver-form-btn" type="button" aria-label="Close driver form" class="w-9 h-9 inline-flex items-center justify-center rounded-DEFAULT text-on-surface-variant hover:bg-surface-container">
+              <i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i>
+            </button>
+          </div>
+
+          <form id="driver-form" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter-md">
+            <div class="flex flex-col gap-1">
+              <label for="input-driver-name" class="font-label text-label-md text-navy-blue" data-design-text-token="label-md">Full Name</label>
+              <input id="input-driver-name" type="text" required placeholder="e.g. Rajesh Gowda" class="min-h-11 rounded-md border border-outline-variant bg-surface px-3 font-body text-body-md text-navy-blue focus:border-primary focus:ring-primary">
+            </div>
+
+            <div class="flex flex-col gap-1">
+              <label for="input-driver-id" class="font-label text-label-md text-navy-blue" data-design-text-token="label-md">Driver ID</label>
+              <input id="input-driver-id" type="text" required placeholder="e.g. DRV-1065" class="min-h-11 rounded-md border border-outline-variant bg-surface px-3 font-mono text-mono-sm text-navy-blue focus:border-primary focus:ring-primary">
+            </div>
+
+            <div class="flex flex-col gap-1">
+              <label for="input-driver-mobile" class="font-label text-label-md text-navy-blue" data-design-text-token="label-md">Mobile Number</label>
+              <input id="input-driver-mobile" type="tel" required placeholder="e.g. +91 98452 31065" class="min-h-11 rounded-md border border-outline-variant bg-surface px-3 font-mono text-mono-sm text-navy-blue focus:border-primary focus:ring-primary">
+            </div>
+
+            <div class="flex flex-col gap-1">
+              <label for="input-driver-username" class="font-label text-label-md text-navy-blue" data-design-text-token="label-md">Login Email / Username</label>
+              <input id="input-driver-username" type="email" required placeholder="e.g. rajesh.drv1065@pesce.ac.in" class="min-h-11 rounded-md border border-outline-variant bg-surface px-3 font-body text-body-md text-navy-blue focus:border-primary focus:ring-primary">
+            </div>
+
+            <div class="flex flex-col gap-1">
+              <label for="input-driver-password" class="font-label text-label-md text-navy-blue" data-design-text-token="label-md">Temporary Password</label>
+              <input id="input-driver-password" type="password" required placeholder="Set initial login password" class="min-h-11 rounded-md border border-outline-variant bg-surface px-3 font-body text-body-md text-navy-blue focus:border-primary focus:ring-primary">
+            </div>
+
+            <div class="flex flex-col gap-1">
+              <label for="input-driver-bus" class="font-label text-label-md text-navy-blue" data-design-text-token="label-md">Assigned Bus</label>
+              <select id="input-driver-bus" class="min-h-11 rounded-md border border-outline-variant bg-surface px-3 font-mono text-mono-sm text-navy-blue focus:border-primary focus:ring-primary">
+                <option value="BUS-104">BUS-104</option>
+                <option value="BUS-107">BUS-107</option>
+                <option value="BUS-112">BUS-112</option>
+                <option value="BUS-115">BUS-115</option>
+                <option value="Unassigned">Unassigned</option>
+              </select>
+            </div>
+
+            <div class="sm:col-span-2 lg:col-span-3 flex items-center justify-end gap-gutter-sm pt-1">
+              <button id="cancel-driver-form-btn" type="button" class="min-h-10 px-gutter-md py-2 rounded-md border border-outline-variant bg-surface text-navy-blue font-label text-label-md hover:bg-surface-container">
+                <span data-design-text-token="label-md">Cancel</span>
+              </button>
+              <button type="submit" class="min-h-10 px-gutter-lg py-2 rounded-md bg-accent-blue text-on-primary font-label text-label-md hover:bg-navy-blue">
+                <span data-design-text-token="label-md">Save Driver</span>
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <!-- SEARCH BAR + DRIVER LIST CARD -->
+        <section aria-label="Registered Drivers" class="bg-surface rounded-lg border border-outline-variant p-gutter-md shadow-[0_8px_24px_-10px_rgba(23,50,77,0.08)] flex flex-col gap-gutter-md">
+
+          <!-- Search Input -->
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm">
+            <div class="relative flex-1 max-w-md">
+              <i data-lucide="search" class="w-4 h-4 text-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true"></i>
+              <input id="driver-search-input" type="search" aria-label="Search drivers by name or Driver ID" placeholder="Search by driver name or Driver ID (e.g. Manjunath, DRV-1048)..." class="w-full min-h-11 pl-9 pr-3 rounded-md border border-outline-variant bg-surface-container-low font-body text-body-md text-navy-blue placeholder:text-on-surface-variant focus:border-primary focus:ring-primary">
+            </div>
+            <span id="search-result-count" class="font-label text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">Showing 5 of 5 drivers</span>
+          </div>
+
+          <!-- Driver List -->
+          <div id="driver-list" class="flex flex-col divide-y divide-outline-variant">
+
+            <!-- DRV-1048: Manjunath K. (On Trip) -->
+            <article data-name="Manjunath K." data-id="DRV-1048" data-mobile="+91 98452 31048" data-bus="BUS-104" data-status="ontrip" class="driver-item py-gutter-md first:pt-0 flex flex-col lg:flex-row lg:items-center justify-between gap-gutter-md">
+              <div class="flex flex-col gap-1">
+                <div class="flex flex-wrap items-center gap-gutter-xs">
+                  <span class="font-title text-title-md text-navy-blue" data-design-text-token="title-md">Manjunath K.</span>
+                  <span class="font-mono text-mono-sm text-accent-blue tabular-nums" data-design-text-token="mono-sm">DRV-1048</span>
+                  <span class="availability-badge inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">
+                    <span class="w-1.5 h-1.5 rounded-full bg-accent-blue" aria-hidden="true"></span>
+                    <span data-design-text-token="label-sm">On Trip</span>
+                  </span>
+                  <span class="trip-badge inline-flex items-center px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm" data-design-text-token="label-sm">
+                    Active Trip
+                  </span>
+                </div>
+                <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">+91 98452 31048</span>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-gutter-sm">
+                <div class="flex items-center gap-1.5">
+                  <label for="bus-DRV-1048" class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Bus:</label>
+                  <select id="bus-DRV-1048" class="bus-select min-h-9 rounded-DEFAULT border border-outline-variant bg-surface px-2.5 py-1 font-mono text-mono-sm text-navy-blue focus:border-primary focus:ring-primary">
+                    <option value="BUS-104" selected>BUS-104</option>
+                    <option value="BUS-107">BUS-107</option>
+                    <option value="BUS-112">BUS-112</option>
+                    <option value="BUS-115">BUS-115</option>
+                    <option value="Unassigned">Unassigned</option>
+                  </select>
+                </div>
+
+                <button type="button" class="edit-driver-btn min-h-9 inline-flex items-center gap-1 px-3 py-1.5 rounded-DEFAULT border border-outline-variant bg-surface text-navy-blue hover:bg-surface-container font-label text-label-md">
+                  <i data-lucide="pencil" class="w-3.5 h-3.5 text-accent-blue" aria-hidden="true"></i>
+                  <span data-design-text-token="label-md">Edit</span>
+                </button>
+                <button type="button" class="toggle-active-btn min-h-9 inline-flex items-center gap-1 px-3 py-1.5 rounded-DEFAULT border border-error/30 bg-surface text-error hover:bg-error-container font-label text-label-md">
+                  <span data-design-text-token="label-md">Deactivate</span>
+                </button>
+              </div>
+            </article>
+
+            <!-- DRV-1050: Raghavendra S. (On Trip) -->
+            <article data-name="Raghavendra S." data-id="DRV-1050" data-mobile="+91 98452 31050" data-bus="BUS-107" data-status="ontrip" class="driver-item py-gutter-md flex flex-col lg:flex-row lg:items-center justify-between gap-gutter-md">
+              <div class="flex flex-col gap-1">
+                <div class="flex flex-wrap items-center gap-gutter-xs">
+                  <span class="font-title text-title-md text-navy-blue" data-design-text-token="title-md">Raghavendra S.</span>
+                  <span class="font-mono text-mono-sm text-accent-blue tabular-nums" data-design-text-token="mono-sm">DRV-1050</span>
+                  <span class="availability-badge inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">
+                    <span class="w-1.5 h-1.5 rounded-full bg-accent-blue" aria-hidden="true"></span>
+                    <span data-design-text-token="label-sm">On Trip</span>
+                  </span>
+                  <span class="trip-badge inline-flex items-center px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm" data-design-text-token="label-sm">
+                    Active Trip
+                  </span>
+                </div>
+                <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">+91 98452 31050</span>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-gutter-sm">
+                <div class="flex items-center gap-1.5">
+                  <label for="bus-DRV-1050" class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Bus:</label>
+                  <select id="bus-DRV-1050" class="bus-select min-h-9 rounded-DEFAULT border border-outline-variant bg-surface px-2.5 py-1 font-mono text-mono-sm text-navy-blue focus:border-primary focus:ring-primary">
+                    <option value="BUS-104">BUS-104</option>
+                    <option value="BUS-107" selected>BUS-107</option>
+                    <option value="BUS-112">BUS-112</option>
+                    <option value="BUS-115">BUS-115</option>
+                    <option value="Unassigned">Unassigned</option>
+                  </select>
+                </div>
+
+                <button type="button" class="edit-driver-btn min-h-9 inline-flex items-center gap-1 px-3 py-1.5 rounded-DEFAULT border border-outline-variant bg-surface text-navy-blue hover:bg-surface-container font-label text-label-md">
+                  <i data-lucide="pencil" class="w-3.5 h-3.5 text-accent-blue" aria-hidden="true"></i>
+                  <span data-design-text-token="label-md">Edit</span>
+                </button>
+                <button type="button" class="toggle-active-btn min-h-9 inline-flex items-center gap-1 px-3 py-1.5 rounded-DEFAULT border border-error/30 bg-surface text-error hover:bg-error-container font-label text-label-md">
+                  <span data-design-text-token="label-md">Deactivate</span>
+                </button>
+              </div>
+            </article>
+
+            <!-- DRV-1051: Suresh Babu M. (On Trip) -->
+            <article data-name="Suresh Babu M." data-id="DRV-1051" data-mobile="+91 98452 31051" data-bus="BUS-112" data-status="ontrip" class="driver-item py-gutter-md flex flex-col lg:flex-row lg:items-center justify-between gap-gutter-md">
+              <div class="flex flex-col gap-1">
+                <div class="flex flex-wrap items-center gap-gutter-xs">
+                  <span class="font-title text-title-md text-navy-blue" data-design-text-token="title-md">Suresh Babu M.</span>
+                  <span class="font-mono text-mono-sm text-accent-blue tabular-nums" data-design-text-token="mono-sm">DRV-1051</span>
+                  <span class="availability-badge inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">
+                    <span class="w-1.5 h-1.5 rounded-full bg-accent-blue" aria-hidden="true"></span>
+                    <span data-design-text-token="label-sm">On Trip</span>
+                  </span>
+                  <span class="trip-badge inline-flex items-center px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm" data-design-text-token="label-sm">
+                    Active Trip
+                  </span>
+                </div>
+                <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">+91 98452 31051</span>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-gutter-sm">
+                <div class="flex items-center gap-1.5">
+                  <label for="bus-DRV-1051" class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Bus:</label>
+                  <select id="bus-DRV-1051" class="bus-select min-h-9 rounded-DEFAULT border border-outline-variant bg-surface px-2.5 py-1 font-mono text-mono-sm text-navy-blue focus:border-primary focus:ring-primary">
+                    <option value="BUS-104">BUS-104</option>
+                    <option value="BUS-107">BUS-107</option>
+                    <option value="BUS-112" selected>BUS-112</option>
+                    <option value="BUS-115">BUS-115</option>
+                    <option value="Unassigned">Unassigned</option>
+                  </select>
+                </div>
+
+                <button type="button" class="edit-driver-btn min-h-9 inline-flex items-center gap-1 px-3 py-1.5 rounded-DEFAULT border border-outline-variant bg-surface text-navy-blue hover:bg-surface-container font-label text-label-md">
+                  <i data-lucide="pencil" class="w-3.5 h-3.5 text-accent-blue" aria-hidden="true"></i>
+                  <span data-design-text-token="label-md">Edit</span>
+                </button>
+                <button type="button" class="toggle-active-btn min-h-9 inline-flex items-center gap-1 px-3 py-1.5 rounded-DEFAULT border border-error/30 bg-surface text-error hover:bg-error-container font-label text-label-md">
+                  <span data-design-text-token="label-md">Deactivate</span>
+                </button>
+              </div>
+            </article>
+
+            <!-- DRV-1052: Prakash R. (Available) -->
+            <article data-name="Prakash R." data-id="DRV-1052" data-mobile="+91 98452 31052" data-bus="BUS-115" data-status="available" class="driver-item py-gutter-md flex flex-col lg:flex-row lg:items-center justify-between gap-gutter-md">
+              <div class="flex flex-col gap-1">
+                <div class="flex flex-wrap items-center gap-gutter-xs">
+                  <span class="font-title text-title-md text-navy-blue" data-design-text-token="title-md">Prakash R.</span>
+                  <span class="font-mono text-mono-sm text-accent-blue tabular-nums" data-design-text-token="mono-sm">DRV-1052</span>
+                  <span class="availability-badge inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">
+                    <span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>
+                    <span data-design-text-token="label-sm">Available</span>
+                  </span>
+                  <span class="trip-badge inline-flex items-center px-2.5 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-label text-label-sm" data-design-text-token="label-sm">
+                    Not on Trip
+                  </span>
+                </div>
+                <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">+91 98452 31052</span>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-gutter-sm">
+                <div class="flex items-center gap-1.5">
+                  <label for="bus-DRV-1052" class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Bus:</label>
+                  <select id="bus-DRV-1052" class="bus-select min-h-9 rounded-DEFAULT border border-outline-variant bg-surface px-2.5 py-1 font-mono text-mono-sm text-navy-blue focus:border-primary focus:ring-primary">
+                    <option value="BUS-104">BUS-104</option>
+                    <option value="BUS-107">BUS-107</option>
+                    <option value="BUS-112">BUS-112</option>
+                    <option value="BUS-115" selected>BUS-115</option>
+                    <option value="Unassigned">Unassigned</option>
+                  </select>
+                </div>
+
+                <button type="button" class="edit-driver-btn min-h-9 inline-flex items-center gap-1 px-3 py-1.5 rounded-DEFAULT border border-outline-variant bg-surface text-navy-blue hover:bg-surface-container font-label text-label-md">
+                  <i data-lucide="pencil" class="w-3.5 h-3.5 text-accent-blue" aria-hidden="true"></i>
+                  <span data-design-text-token="label-md">Edit</span>
+                </button>
+                <button type="button" class="toggle-active-btn min-h-9 inline-flex items-center gap-1 px-3 py-1.5 rounded-DEFAULT border border-error/30 bg-surface text-error hover:bg-error-container font-label text-label-md">
+                  <span data-design-text-token="label-md">Deactivate</span>
+                </button>
+              </div>
+            </article>
+
+            <!-- DRV-1061: Kiran Gowda (Inactive) -->
+            <article data-name="Kiran Gowda" data-id="DRV-1061" data-mobile="+91 98452 31061" data-bus="Unassigned" data-status="inactive" class="driver-item py-gutter-md pb-0 flex flex-col lg:flex-row lg:items-center justify-between gap-gutter-md">
+              <div class="flex flex-col gap-1">
+                <div class="flex flex-wrap items-center gap-gutter-xs">
+                  <span class="font-title text-title-md text-navy-blue" data-design-text-token="title-md">Kiran Gowda</span>
+                  <span class="font-mono text-mono-sm text-accent-blue tabular-nums" data-design-text-token="mono-sm">DRV-1061</span>
+                  <span class="availability-badge inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-label text-label-sm">
+                    <span class="w-1.5 h-1.5 rounded-full bg-outline" aria-hidden="true"></span>
+                    <span data-design-text-token="label-sm">Inactive</span>
+                  </span>
+                  <span class="trip-badge inline-flex items-center px-2.5 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-label text-label-sm" data-design-text-token="label-sm">
+                    Not on Trip
+                  </span>
+                </div>
+                <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">+91 98452 31061</span>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-gutter-sm">
+                <div class="flex items-center gap-1.5">
+                  <label for="bus-DRV-1061" class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Bus:</label>
+                  <select id="bus-DRV-1061" class="bus-select min-h-9 rounded-DEFAULT border border-outline-variant bg-surface px-2.5 py-1 font-mono text-mono-sm text-navy-blue focus:border-primary focus:ring-primary">
+                    <option value="BUS-104">BUS-104</option>
+                    <option value="BUS-107">BUS-107</option>
+                    <option value="BUS-112">BUS-112</option>
+                    <option value="BUS-115">BUS-115</option>
+                    <option value="Unassigned" selected>Unassigned</option>
+                  </select>
+                </div>
+
+                <button type="button" class="edit-driver-btn min-h-9 inline-flex items-center gap-1 px-3 py-1.5 rounded-DEFAULT border border-outline-variant bg-surface text-navy-blue hover:bg-surface-container font-label text-label-md">
+                  <i data-lucide="pencil" class="w-3.5 h-3.5 text-accent-blue" aria-hidden="true"></i>
+                  <span data-design-text-token="label-md">Edit</span>
+                </button>
+                <button type="button" class="toggle-active-btn min-h-9 inline-flex items-center gap-1 px-3 py-1.5 rounded-DEFAULT border border-success/40 bg-surface text-success hover:bg-success-container font-label text-label-md">
+                  <span data-design-text-token="label-md">Activate</span>
+                </button>
+              </div>
+            </article>
+
+          </div>
+
+          <p id="no-drivers-msg" class="hidden py-gutter-lg text-center font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+            No drivers match your search query.
+          </p>
+        </section>
+
+      </main>
+
+    </div>
+
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) {
+        lucide.createIcons();
+      }
+
+      const menuBtn = document.getElementById('mobile-menu-btn');
+      const mobileDrawer = document.getElementById('mobile-nav-drawer');
+
+      if (menuBtn && mobileDrawer) {
+        menuBtn.addEventListener('click', () => {
+          const isExpanded = menuBtn.getAttribute('aria-expanded') === 'true';
+          menuBtn.setAttribute('aria-expanded', String(!isExpanded));
+          mobileDrawer.classList.toggle('hidden', isExpanded);
+          mobileDrawer.classList.toggle('flex', !isExpanded);
+        });
+      }
+
+      const openAddBtn = document.getElementById('open-add-driver-btn');
+      const formPanel = document.getElementById('driver-form-panel');
+      const closeFormBtn = document.getElementById('close-driver-form-btn');
+      const cancelFormBtn = document.getElementById('cancel-driver-form-btn');
+      const driverForm = document.getElementById('driver-form');
+      const formTitle = document.getElementById('driver-form-title');
+      const inputName = document.getElementById('input-driver-name');
+      const inputId = document.getElementById('input-driver-id');
+      const inputMobile = document.getElementById('input-driver-mobile');
+      const inputBus = document.getElementById('input-driver-bus');
+      const searchInput = document.getElementById('driver-search-input');
+      const driverList = document.getElementById('driver-list');
+      const countEl = document.getElementById('search-result-count');
+      const driverPill = document.getElementById('driver-count-pill');
+      const emptyMsg = document.getElementById('no-drivers-msg');
+
+      let editingArticle = null;
+
+      const updateCounts = () => {
+        const items = Array.from(driverList.querySelectorAll('.driver-item'));
+        const visible = items.filter((el) => !el.classList.contains('hidden'));
+        countEl.textContent = `Showing ${visible.length} of ${items.length} drivers`;
+        driverPill.textContent = `${items.length} Drivers Registered`;
+        emptyMsg.classList.toggle('hidden', visible.length > 0);
+      };
+
+      const filterDrivers = () => {
+        const q = searchInput.value.trim().toLowerCase();
+        driverList.querySelectorAll('.driver-item').forEach((item) => {
+          const name = item.dataset.name.toLowerCase();
+          const id = item.dataset.id.toLowerCase();
+          const matches = !q || name.includes(q) || id.includes(q);
+          item.classList.toggle('hidden', !matches);
+        });
+        updateCounts();
+      };
+
+      searchInput.addEventListener('input', filterDrivers);
+
+      const openForm = (article = null) => {
+        editingArticle = article;
+        if (article) {
+          formTitle.textContent = `Edit ${article.dataset.name}`;
+          inputName.value = article.dataset.name;
+          inputId.value = article.dataset.id;
+          inputMobile.value = article.dataset.mobile;
+          inputBus.value = article.dataset.bus;
+        } else {
+          formTitle.textContent = 'Add New Driver';
+          driverForm.reset();
+        }
+        formPanel.classList.remove('hidden');
+        formPanel.classList.add('flex');
+      };
+
+      const closeForm = () => {
+        formPanel.classList.add('hidden');
+        formPanel.classList.remove('flex');
+        editingArticle = null;
+      };
+
+      openAddBtn.addEventListener('click', () => openForm(null));
+      closeFormBtn.addEventListener('click', closeForm);
+      cancelFormBtn.addEventListener('click', closeForm);
+
+      driverList.addEventListener('click', (e) => {
+        const editBtn = e.target.closest('.edit-driver-btn');
+        if (editBtn) {
+          openForm(editBtn.closest('.driver-item'));
+          return;
+        }
+        const toggleBtn = e.target.closest('.toggle-active-btn');
+        if (toggleBtn) {
+          const article = toggleBtn.closest('.driver-item');
+          const badge = article.querySelector('.availability-badge');
+          const isInactive = article.dataset.status === 'inactive';
+
+          if (isInactive) {
+            article.dataset.status = 'available';
+            badge.className = 'availability-badge inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm';
+            badge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span><span data-design-text-token="label-sm">Available</span>';
+            toggleBtn.className = 'toggle-active-btn min-h-9 inline-flex items-center gap-1 px-3 py-1.5 rounded-DEFAULT border border-error/30 bg-surface text-error hover:bg-error-container font-label text-label-md';
+            toggleBtn.innerHTML = '<span data-design-text-token="label-md">Deactivate</span>';
+          } else {
+            article.dataset.status = 'inactive';
+            badge.className = 'availability-badge inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-label text-label-sm';
+            badge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-outline" aria-hidden="true"></span><span data-design-text-token="label-sm">Inactive</span>';
+            toggleBtn.className = 'toggle-active-btn min-h-9 inline-flex items-center gap-1 px-3 py-1.5 rounded-DEFAULT border border-success/40 bg-surface text-success hover:bg-success-container font-label text-label-md';
+            toggleBtn.innerHTML = '<span data-design-text-token="label-md">Activate</span>';
+          }
+        }
+      });
+
+      driverForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const nameVal = inputName.value.trim();
+        const idVal = inputId.value.trim().toUpperCase();
+        const mobVal = inputMobile.value.trim();
+        const busVal = inputBus.value;
+
+        if (editingArticle) {
+          editingArticle.dataset.name = nameVal;
+          editingArticle.dataset.id = idVal;
+          editingArticle.dataset.mobile = mobVal;
+          editingArticle.dataset.bus = busVal;
+          const nameEl = editingArticle.querySelector('span[data-design-text-token="title-md"]');
+          if (nameEl) nameEl.textContent = nameVal;
+          const monos = editingArticle.querySelectorAll('span[data-design-text-token="mono-sm"]');
+          if (monos[0]) monos[0].textContent = idVal;
+          if (monos[1]) monos[1].textContent = mobVal;
+          const sel = editingArticle.querySelector('.bus-select');
+          if (sel) sel.value = busVal;
+        }
+        closeForm();
+        filterDrivers();
+      });
+    });
+  </script>
+
+
+
+</body></html>

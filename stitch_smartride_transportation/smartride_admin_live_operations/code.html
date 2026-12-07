@@ -1,0 +1,588 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Live Bus Operations — SmartRide Admin</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'navy-blue': '#17324D',
+        'accent-blue': '#2878B5',
+        'canvas-bg': '#F7F9FC',
+        'primary': '#2878B5',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E8F1FF',
+        'on-primary-container': '#003354',
+        'secondary': '#17324D',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#D1E4FF',
+        'on-secondary-container': '#17324D',
+        'surface': '#FFFFFF',
+        'surface-container-low': '#F7F9FC',
+        'surface-container': '#EEF1F8',
+        'surface-container-high': '#E0E2EA',
+        'on-surface': '#17324D',
+        'on-surface-variant': '#43474D',
+        'outline': '#74777E',
+        'outline-variant': '#D5DAE2',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#BF0715',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#690005',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.025em', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.015em', fontWeight: '700' }],
+        'headline-md': ['26px', { lineHeight: '32px', letterSpacing: '-0.015em', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '-0.005em', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0em', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0em', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.01em', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0em', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-canvas-bg text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container overflow-x-hidden">
+
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- DESKTOP SIDEBAR NAVIGATION -->
+    <aside aria-label="Admin Navigation" class="hidden lg:flex lg:w-64 lg:shrink-0 lg:flex-col lg:justify-between bg-surface border-r border-outline-variant min-h-[1024px] sticky top-0" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-lg p-gutter-md">
+        <!-- Brand -->
+        <div class="flex items-center gap-gutter-sm px-2 py-1">
+          <div class="w-9 h-9 rounded-DEFAULT bg-navy-blue text-on-primary flex items-center justify-center shadow-sm shrink-0" aria-hidden="true">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2c-3.3 0-6 2.6-6 5.8 0 3.7 4.2 7.8 5.5 9a.7.7 0 0 0 1 0c1.3-1.2 5.5-5.3 5.5-9C18 4.6 15.3 2 12 2Z"></path>
+              <rect x="8.5" y="5.5" width="7" height="5" rx="1.2" fill="currentColor" fill-opacity="0.15"></rect>
+              <path d="M5 20.5h14" stroke-dasharray="2 2"></path>
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-md text-navy-blue" data-design-text-token="title-md">SmartRide</span>
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Admin Portal</span>
+          </div>
+        </div>
+
+        <!-- Primary Sidebar Links -->
+        <nav class="flex flex-col gap-1" aria-label="Operations">
+          <a href="../admin-dashboard/AdminDashboard.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container hover:text-navy-blue font-label text-label-md transition-colors duration-state-change ease-state-change">
+            <i data-lucide="layout-dashboard" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span data-design-text-token="label-md">Dashboard</span>
+          </a>
+          <a href="#live-map-section" aria-current="page" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-md bg-primary-container/70 text-navy-blue font-label text-label-lg">
+            <i data-lucide="radio" class="w-4 h-4 text-accent-blue shrink-0" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg">Live Operations</span>
+          </a>
+          <a href="../admin-dashboard/AdminDashboard.html#manage-buses" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container hover:text-navy-blue font-label text-label-md transition-colors duration-state-change ease-state-change">
+            <i data-lucide="bus-front" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span data-design-text-token="label-md">Manage Buses</span>
+          </a>
+          <a href="../admin-dashboard/AdminDashboard.html#manage-drivers" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container hover:text-navy-blue font-label text-label-md transition-colors duration-state-change ease-state-change">
+            <i data-lucide="users" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span data-design-text-token="label-md">Manage Drivers</span>
+          </a>
+          <a href="../admin-dashboard/AdminDashboard.html#dispatch-management" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container hover:text-navy-blue font-label text-label-md transition-colors duration-state-change ease-state-change">
+            <i data-lucide="route" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span data-design-text-token="label-md">Dispatch Management</span>
+          </a>
+          <a href="../admin-dashboard/AdminDashboard.html#trip-history" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container hover:text-navy-blue font-label text-label-md transition-colors duration-state-change ease-state-change">
+            <i data-lucide="history" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span data-design-text-token="label-md">Trip History</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Admin Profile & Logout (Sidebar Footer) -->
+      <div class="p-gutter-md border-t border-outline-variant flex flex-col gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm px-2 py-1">
+          <div class="w-10 h-10 rounded-full bg-primary-container text-on-primary-container border border-primary/20 flex items-center justify-center font-headline text-label-lg shrink-0" aria-hidden="true">
+            TA
+          </div>
+          <div class="flex flex-col min-w-0">
+            <span class="font-label text-label-lg text-navy-blue truncate" data-design-text-token="label-lg">Transport Admin</span>
+            <span class="font-body text-body-sm text-on-surface-variant truncate" data-design-text-token="body-sm">PESCE Mandya</span>
+          </div>
+        </div>
+
+        <a href="../login/SmartRideLogin.html" class="w-full min-h-[40px] inline-flex items-center justify-center gap-gutter-xs px-3 py-2 rounded-md border border-outline-variant bg-surface text-error hover:bg-error-container font-label text-label-md transition-colors duration-state-change ease-state-change">
+          <i data-lucide="log-out" class="w-4 h-4" aria-hidden="true"></i>
+          <span data-design-text-token="label-md">Log Out</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- RIGHT WORKSPACE COLUMN -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+      <!-- TOP HEADER -->
+      <header class="sticky top-0 z-30 w-full bg-surface border-b border-outline-variant">
+        <div class="px-gutter-md lg:px-gutter-lg h-16 flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <button id="mobile-menu-btn" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-nav-drawer" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-DEFAULT text-navy-blue hover:bg-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <i data-lucide="menu" class="w-5 h-5" aria-hidden="true"></i>
+            </button>
+
+            <div class="flex items-center gap-gutter-sm">
+              <div class="lg:hidden w-8 h-8 rounded-DEFAULT bg-navy-blue text-on-primary flex items-center justify-center shadow-sm shrink-0" aria-hidden="true">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2c-3.3 0-6 2.6-6 5.8 0 3.7 4.2 7.8 5.5 9a.7.7 0 0 0 1 0c1.3-1.2 5.5-5.3 5.5-9C18 4.6 15.3 2 12 2Z"></path>
+                  <rect x="8.5" y="5.5" width="7" height="5" rx="1.2" fill="currentColor" fill-opacity="0.15"></rect>
+                  <path d="M5 20.5h14" stroke-dasharray="2 2"></path>
+                </svg>
+              </div>
+              <span class="font-headline text-title-md text-navy-blue" data-design-text-token="title-md">SmartRide Admin Portal</span>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-gutter-sm">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm">
+              <span class="w-2 h-2 rounded-full bg-success" aria-hidden="true"></span>
+              <span data-design-text-token="label-sm">Live GPS</span>
+            </span>
+
+            <a href="../login/SmartRideLogin.html" aria-label="Log out of Admin Portal" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-DEFAULT text-on-surface-variant hover:text-navy-blue hover:bg-surface-container">
+              <i data-lucide="log-out" class="w-4 h-4" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Mobile Collapsible Navigation Drawer -->
+        <nav id="mobile-nav-drawer" aria-label="Mobile Admin Navigation" class="hidden lg:hidden border-t border-outline-variant bg-surface px-gutter-md py-gutter-sm flex-col gap-1">
+          <a href="../admin-dashboard/AdminDashboard.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container font-label text-label-md">
+            <i data-lucide="layout-dashboard" class="w-4 h-4" aria-hidden="true"></i>
+            <span data-design-text-token="label-md">Dashboard</span>
+          </a>
+          <a href="#live-map-section" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-md bg-primary-container/70 text-navy-blue font-label text-label-md">
+            <i data-lucide="radio" class="w-4 h-4 text-accent-blue" aria-hidden="true"></i>
+            <span data-design-text-token="label-md">Live Operations</span>
+          </a>
+          <a href="../admin-dashboard/AdminDashboard.html#manage-buses" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container font-label text-label-md">
+            <i data-lucide="bus-front" class="w-4 h-4" aria-hidden="true"></i>
+            <span data-design-text-token="label-md">Manage Buses</span>
+          </a>
+          <a href="../admin-dashboard/AdminDashboard.html#manage-drivers" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container font-label text-label-md">
+            <i data-lucide="users" class="w-4 h-4" aria-hidden="true"></i>
+            <span data-design-text-token="label-md">Manage Drivers</span>
+          </a>
+          <a href="../admin-dashboard/AdminDashboard.html#dispatch-management" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container font-label text-label-md">
+            <i data-lucide="route" class="w-4 h-4" aria-hidden="true"></i>
+            <span data-design-text-token="label-md">Dispatch Management</span>
+          </a>
+          <a href="../admin-dashboard/AdminDashboard.html#trip-history" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container font-label text-label-md">
+            <i data-lucide="history" class="w-4 h-4" aria-hidden="true"></i>
+            <span data-design-text-token="label-md">Trip History</span>
+          </a>
+        </nav>
+      </header>
+
+      <!-- MAIN CONTENT -->
+      <main id="live-map-section" class="flex-1 w-full max-w-7xl mx-auto px-gutter-md lg:px-gutter-lg py-gutter-md lg:py-gutter-lg flex flex-col gap-gutter-md">
+
+        <!-- Page Title + Filter Bar -->
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-gutter-sm">
+          <div class="flex flex-col gap-0.5">
+            <h1 class="font-headline text-headline-lg-mobile text-navy-blue" data-design-text-token="headline-lg-mobile">Live Bus Operations</h1>
+            <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">PES College of Engineering, Mandya — Common Route Fleet Monitor</p>
+          </div>
+
+          <!-- Bus Status Filter Group -->
+          <div class="inline-flex items-center gap-1 bg-surface border border-outline-variant rounded-md p-1 self-start sm:self-center" role="group" aria-label="Filter buses by status">
+            <button type="button" data-filter="all" aria-pressed="true" class="filter-btn min-h-[36px] px-3 py-1.5 rounded-sm bg-navy-blue text-on-primary font-label text-label-md transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-md">All Buses</span>
+            </button>
+            <button type="button" data-filter="active" aria-pressed="false" class="filter-btn min-h-[36px] px-3 py-1.5 rounded-sm text-on-surface-variant hover:text-navy-blue font-label text-label-md transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-md">Active Buses</span>
+            </button>
+            <button type="button" data-filter="inactive" aria-pressed="false" class="filter-btn min-h-[36px] px-3 py-1.5 rounded-sm text-on-surface-variant hover:text-navy-blue font-label text-label-md transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-md">Inactive Buses</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- MAP-FIRST OPERATIONS GRID (2 cols map + demand, 1 col fleet list) -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter-md items-start">
+
+          <!-- LEFT: LARGE LIVE MAP + STOP DEMAND (2 cols on desktop) -->
+          <div class="lg:col-span-2 flex flex-col gap-gutter-md">
+
+            <!-- Large Live Fleet Map -->
+            <section aria-label="Live Fleet Route Map" class="relative w-full rounded-lg border border-outline-variant bg-surface shadow-[0_8px_24px_-10px_rgba(23,50,77,0.08)] overflow-hidden">
+
+              <!-- Map Legend Overlay (Top Left) -->
+              <div class="absolute top-3 left-3 z-10 flex flex-wrap items-center gap-gutter-sm px-3 py-1.5 rounded-DEFAULT bg-surface border border-outline-variant shadow-sm">
+                <div class="inline-flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-accent-blue" aria-hidden="true"></span>
+                  <span class="font-label text-label-sm text-navy-blue" data-design-text-token="label-sm">Not Full</span>
+                </div>
+                <div class="inline-flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-error" aria-hidden="true"></span>
+                  <span class="font-label text-label-sm text-error" data-design-text-token="label-sm">Full</span>
+                </div>
+                <div class="inline-flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-outline" aria-hidden="true"></span>
+                  <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Inactive</span>
+                </div>
+              </div>
+
+              <!-- Map Zoom & Recenter Controls (Top Right) -->
+              <div class="absolute top-3 right-3 z-10 flex flex-col gap-1 bg-surface border border-outline-variant rounded-DEFAULT p-1 shadow-sm">
+                <button id="map-zoom-in" type="button" aria-label="Zoom in map" class="w-8 h-8 flex items-center justify-center rounded-sm text-navy-blue hover:bg-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                  <i data-lucide="plus" class="w-4 h-4" aria-hidden="true"></i>
+                </button>
+                <div class="h-px bg-outline-variant"></div>
+                <button id="map-zoom-out" type="button" aria-label="Zoom out map" class="w-8 h-8 flex items-center justify-center rounded-sm text-navy-blue hover:bg-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                  <i data-lucide="minus" class="w-4 h-4" aria-hidden="true"></i>
+                </button>
+                <div class="h-px bg-outline-variant"></div>
+                <button id="map-recenter" type="button" aria-label="Reset map view" class="w-8 h-8 flex items-center justify-center rounded-sm text-accent-blue hover:bg-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                  <i data-lucide="locate-fixed" class="w-4 h-4" aria-hidden="true"></i>
+                </button>
+              </div>
+
+              <!-- Interactive SVG Fleet Map -->
+              <div id="map-viewport" class="w-full h-80 sm:h-96 lg:h-[460px] bg-canvas-bg overflow-hidden flex items-center justify-center">
+                <svg id="route-map-svg" viewBox="0 0 640 420" class="w-full h-full transition-transform duration-surface-enter ease-surface-enter" role="img" aria-label="Live fleet map showing BUS-104, BUS-107, BUS-112, and BUS-115 along the route between KSRTC Bus Stand, Park / Court Stop, and PES College of Engineering, Mandya">
+                  <!-- Base Map Canvas -->
+                  <rect width="640" height="420" fill="#F7F9FC"></rect>
+
+                  <!-- City & Campus Blocks -->
+                  <rect x="28" y="28" width="150" height="82" rx="10" fill="#EEF1F8"></rect>
+                  <rect x="204" y="28" width="188" height="74" rx="10" fill="#EEF1F8"></rect>
+                  <rect x="424" y="24" width="188" height="98" rx="10" fill="#E8F1FF"></rect>
+                  <rect x="28" y="138" width="144" height="108" rx="10" fill="#EEF1F8"></rect>
+                  <rect x="200" y="128" width="196" height="96" rx="10" fill="#EEF1F8"></rect>
+                  <rect x="424" y="144" width="188" height="114" rx="10" fill="#EEF1F8"></rect>
+                  <rect x="28" y="274" width="160" height="116" rx="10" fill="#EEF1F8"></rect>
+                  <rect x="216" y="252" width="180" height="138" rx="10" fill="#EEF1F8"></rect>
+                  <rect x="424" y="282" width="188" height="108" rx="10" fill="#EEF1F8"></rect>
+
+                  <!-- Road Grid -->
+                  <path d="M0 116 H640 M0 240 H640 M0 356 H640 M188 0 V420 M408 0 V420" stroke="#E0E2EA" stroke-width="8" fill="none"></path>
+                  <path d="M0 116 H640 M0 240 H640 M0 356 H640 M188 0 V420 M408 0 V420" stroke="#FFFFFF" stroke-width="2.5" fill="none"></path>
+
+                  <!-- Common College Route Line -->
+                  <path d="M104 344 C104 282, 188 282, 188 240 L264 240 C316 240, 316 172, 336 172 L408 172 C438 172, 448 124, 460 76" stroke="#2878B5" stroke-width="6" stroke-linecap="round" fill="none"></path>
+
+                  <!-- STOP 1: KSRTC Bus Stand -->
+                  <g transform="translate(104, 344)">
+                    <circle r="15" fill="#2878B5" fill-opacity="0.14"></circle>
+                    <circle r="10" fill="#FFFFFF" stroke="#17324D" stroke-width="3"></circle>
+                    <circle r="4" fill="#17324D"></circle>
+                    <rect x="-58" y="16" width="116" height="24" rx="6" fill="#17324D"></rect>
+                    <text x="0" y="32" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#FFFFFF">KSRTC Bus Stand</text>
+                  </g>
+
+                  <!-- STOP 2: Park / Court Stop -->
+                  <g transform="translate(336, 172)">
+                    <circle r="15" fill="#2878B5" fill-opacity="0.14"></circle>
+                    <circle r="10" fill="#FFFFFF" stroke="#2878B5" stroke-width="3"></circle>
+                    <circle r="4" fill="#2878B5"></circle>
+                    <rect x="-58" y="-38" width="116" height="24" rx="6" fill="#FFFFFF" stroke="#2878B5" stroke-width="1.5"></rect>
+                    <text x="0" y="-22" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#17324D">Park / Court Stop</text>
+                  </g>
+
+                  <!-- DESTINATION: PES College of Engineering, Mandya -->
+                  <g transform="translate(460, 76)">
+                    <circle r="14" fill="#17324D"></circle>
+                    <rect x="-5" y="-5" width="10" height="10" rx="1.5" fill="#FFFFFF"></rect>
+                    <rect x="-98" y="18" width="196" height="24" rx="6" fill="#17324D"></rect>
+                    <text x="0" y="34" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#FFFFFF">PES College of Engineering, Mandya</text>
+                  </g>
+
+                  <!-- BUS-104 (Active, FULL — Highlighted in Red) -->
+                  <g class="map-bus-marker" data-status="active" transform="translate(274, 240)">
+                    <circle r="22" fill="#BF0715" fill-opacity="0.2"></circle>
+                    <circle r="13" fill="#BF0715" stroke="#FFFFFF" stroke-width="3"></circle>
+                    <rect x="-5.5" y="-5.5" width="11" height="9" rx="2" fill="#FFFFFF"></rect>
+                    <rect x="-4" y="-3.5" width="8" height="3.5" rx="0.6" fill="#BF0715"></rect>
+                    <rect x="-46" y="18" width="92" height="24" rx="7" fill="#BF0715"></rect>
+                    <text x="0" y="34" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#FFFFFF">BUS-104 • Full</text>
+                  </g>
+
+                  <!-- BUS-107 (Active, Not Full) -->
+                  <g class="map-bus-marker" data-status="active" transform="translate(154, 276)">
+                    <circle r="18" fill="#2878B5" fill-opacity="0.16"></circle>
+                    <circle r="12" fill="#2878B5" stroke="#FFFFFF" stroke-width="2.5"></circle>
+                    <rect x="-5" y="-5" width="10" height="8.5" rx="1.8" fill="#FFFFFF"></rect>
+                    <rect x="-3.5" y="-3.5" width="7" height="3" rx="0.5" fill="#2878B5"></rect>
+                    <rect x="-40" y="-38" width="80" height="22" rx="6" fill="#17324D"></rect>
+                    <text x="0" y="-23" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#FFFFFF">BUS-107</text>
+                  </g>
+
+                  <!-- BUS-112 (Active, Not Full — returning / approaching college) -->
+                  <g class="map-bus-marker" data-status="active" transform="translate(442, 148)">
+                    <circle r="18" fill="#2878B5" fill-opacity="0.16"></circle>
+                    <circle r="12" fill="#2878B5" stroke="#FFFFFF" stroke-width="2.5"></circle>
+                    <rect x="-5" y="-5" width="10" height="8.5" rx="1.8" fill="#FFFFFF"></rect>
+                    <rect x="-3.5" y="-3.5" width="7" height="3" rx="0.5" fill="#2878B5"></rect>
+                    <rect x="-40" y="16" width="80" height="22" rx="6" fill="#17324D"></rect>
+                    <text x="0" y="31" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#FFFFFF">BUS-112</text>
+                  </g>
+
+                  <!-- BUS-115 (Inactive — Mandya Depot) -->
+                  <g class="map-bus-marker" data-status="inactive" transform="translate(522, 336)">
+                    <circle r="11" fill="#74777E" stroke="#FFFFFF" stroke-width="2.5"></circle>
+                    <rect x="-4.5" y="-4.5" width="9" height="8" rx="1.5" fill="#FFFFFF"></rect>
+                    <rect x="-56" y="15" width="112" height="22" rx="6" fill="#EEF1F8" stroke="#D5DAE2" stroke-width="1"></rect>
+                    <text x="0" y="30" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#43474D">BUS-115 • Depot</text>
+                  </g>
+                </svg>
+              </div>
+            </section>
+
+            <!-- Live Student Demand at Both Pickup Stops -->
+            <section aria-label="Live Student Pickup Demand" class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm items-stretch">
+              <article class="h-full bg-surface rounded-lg border border-outline-variant p-gutter-md shadow-[0_4px_12px_-4px_rgba(23,50,77,0.05)] flex items-center justify-between gap-gutter-sm">
+                <div class="flex flex-col gap-0.5">
+                  <span class="font-title text-title-md text-navy-blue" data-design-text-token="title-md">KSRTC Bus Stand</span>
+                  <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Live student demand</span>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <span class="font-headline text-headline-md text-navy-blue tabular-nums" data-design-text-token="headline-md">42</span>
+                  <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">waiting</span>
+                </div>
+              </article>
+
+              <article class="h-full bg-surface rounded-lg border border-outline-variant p-gutter-md shadow-[0_4px_12px_-4px_rgba(23,50,77,0.05)] flex items-center justify-between gap-gutter-sm">
+                <div class="flex flex-col gap-0.5">
+                  <span class="font-title text-title-md text-navy-blue" data-design-text-token="title-md">Park / Court Stop</span>
+                  <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Live student demand</span>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <span class="font-headline text-headline-md text-navy-blue tabular-nums" data-design-text-token="headline-md">28</span>
+                  <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">waiting</span>
+                </div>
+              </article>
+            </section>
+
+          </div>
+
+          <!-- RIGHT: FLEET STATUS SIDE PANEL -->
+          <aside aria-label="Fleet Bus List" class="bg-surface rounded-lg border border-outline-variant p-gutter-md shadow-[0_8px_24px_-10px_rgba(23,50,77,0.08)] flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <h2 class="font-headline text-title-lg text-navy-blue" data-design-text-token="title-lg">Fleet Status</h2>
+              <span id="visible-bus-count" class="font-label text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">4 buses</span>
+            </div>
+
+            <div id="bus-list" class="flex flex-col gap-gutter-sm">
+
+              <!-- BUS-104 (Active, FULL — Highlighted) -->
+              <article data-status="active" class="bus-card rounded-md border-2 border-error/50 bg-error-container/40 p-gutter-sm flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between gap-gutter-xs">
+                  <div class="flex items-center gap-1.5">
+                    <span class="font-mono text-mono-sm text-navy-blue tabular-nums" data-design-text-token="mono-sm">BUS-104</span>
+                    <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-error text-on-error font-label text-label-sm" data-design-text-token="label-sm">Full</span>
+                  </div>
+                  <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">
+                    <span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>
+                    <span data-design-text-token="label-sm">Active</span>
+                  </span>
+                </div>
+                <span class="font-body text-body-sm text-navy-blue" data-design-text-token="body-sm">Approaching Park / Court Stop</span>
+                <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Driver: Manjunath K.</span>
+              </article>
+
+              <!-- BUS-107 (Active, Not Full) -->
+              <article data-status="active" class="bus-card rounded-md border border-outline-variant bg-surface-container-low p-gutter-sm flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between gap-gutter-xs">
+                  <div class="flex items-center gap-1.5">
+                    <span class="font-mono text-mono-sm text-navy-blue tabular-nums" data-design-text-token="mono-sm">BUS-107</span>
+                    <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm" data-design-text-token="label-sm">Not Full</span>
+                  </div>
+                  <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">
+                    <span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>
+                    <span data-design-text-token="label-sm">Active</span>
+                  </span>
+                </div>
+                <span class="font-body text-body-sm text-navy-blue" data-design-text-token="body-sm">Departed KSRTC Bus Stand</span>
+                <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Driver: Raghavendra S.</span>
+              </article>
+
+              <!-- BUS-112 (Active, Not Full) -->
+              <article data-status="active" class="bus-card rounded-md border border-outline-variant bg-surface-container-low p-gutter-sm flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between gap-gutter-xs">
+                  <div class="flex items-center gap-1.5">
+                    <span class="font-mono text-mono-sm text-navy-blue tabular-nums" data-design-text-token="mono-sm">BUS-112</span>
+                    <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm" data-design-text-token="label-sm">Not Full</span>
+                  </div>
+                  <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">
+                    <span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>
+                    <span data-design-text-token="label-sm">Active</span>
+                  </span>
+                </div>
+                <span class="font-body text-body-sm text-navy-blue" data-design-text-token="body-sm">Near PESCE Main Gate</span>
+                <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Driver: Suresh Babu M.</span>
+              </article>
+
+              <!-- BUS-115 (Inactive) -->
+              <article data-status="inactive" class="bus-card rounded-md border border-outline-variant bg-surface p-gutter-sm flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between gap-gutter-xs">
+                  <span class="font-mono text-mono-sm text-navy-blue tabular-nums" data-design-text-token="mono-sm">BUS-115</span>
+                  <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-label text-label-sm">
+                    <span class="w-1.5 h-1.5 rounded-full bg-outline" aria-hidden="true"></span>
+                    <span data-design-text-token="label-sm">Inactive</span>
+                  </span>
+                </div>
+                <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Mandya Depot (Standby)</span>
+                <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Driver: Prakash R.</span>
+              </article>
+
+            </div>
+          </aside>
+
+        </div>
+
+      </main>
+
+    </div>
+
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) {
+        lucide.createIcons();
+      }
+
+      const menuBtn = document.getElementById('mobile-menu-btn');
+      const mobileDrawer = document.getElementById('mobile-nav-drawer');
+
+      if (menuBtn && mobileDrawer) {
+        menuBtn.addEventListener('click', () => {
+          const isExpanded = menuBtn.getAttribute('aria-expanded') === 'true';
+          menuBtn.setAttribute('aria-expanded', String(!isExpanded));
+          mobileDrawer.classList.toggle('hidden', isExpanded);
+          mobileDrawer.classList.toggle('flex', !isExpanded);
+        });
+      }
+
+      const mapSvg = document.getElementById('route-map-svg');
+      const zoomInBtn = document.getElementById('map-zoom-in');
+      const zoomOutBtn = document.getElementById('map-zoom-out');
+      const recenterBtn = document.getElementById('map-recenter');
+      let scale = 1;
+
+      const applyScale = () => {
+        mapSvg.style.transform = `scale(${scale})`;
+      };
+
+      zoomInBtn.addEventListener('click', () => {
+        scale = Math.min(1.45, +(scale + 0.15).toFixed(2));
+        applyScale();
+      });
+
+      zoomOutBtn.addEventListener('click', () => {
+        scale = Math.max(0.9, +(scale - 0.15).toFixed(2));
+        applyScale();
+      });
+
+      recenterBtn.addEventListener('click', () => {
+        scale = 1;
+        applyScale();
+      });
+
+      const filterBtns = document.querySelectorAll('.filter-btn');
+      const busCards = document.querySelectorAll('.bus-card');
+      const mapMarkers = document.querySelectorAll('.map-bus-marker');
+      const countLabel = document.getElementById('visible-bus-count');
+
+      filterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const filter = btn.dataset.filter;
+
+          filterBtns.forEach((b) => {
+            const isSelected = b === btn;
+            b.setAttribute('aria-pressed', String(isSelected));
+            b.className = isSelected
+              ? 'filter-btn min-h-[36px] px-3 py-1.5 rounded-sm bg-navy-blue text-on-primary font-label text-label-md transition-colors duration-state-change ease-state-change'
+              : 'filter-btn min-h-[36px] px-3 py-1.5 rounded-sm text-on-surface-variant hover:text-navy-blue font-label text-label-md transition-colors duration-state-change ease-state-change';
+          });
+
+          let visibleCount = 0;
+          busCards.forEach((card) => {
+            const matches = filter === 'all' || card.dataset.status === filter;
+            card.classList.toggle('hidden', !matches);
+            if (matches) visibleCount += 1;
+          });
+
+          mapMarkers.forEach((marker) => {
+            const matches = filter === 'all' || marker.dataset.status === filter;
+            marker.style.opacity = matches ? '1' : '0.18';
+          });
+
+          countLabel.textContent = visibleCount === 1 ? '1 bus' : `${visibleCount} buses`;
+        });
+      });
+    });
+  </script>
+
+
+
+</body></html>

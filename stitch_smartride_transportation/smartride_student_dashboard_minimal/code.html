@@ -1,0 +1,305 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Dashboard — SmartRide</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'navy-blue': '#17324D',
+        'accent-blue': '#2878B5',
+        'canvas-bg': '#F7F9FC',
+        'primary': '#2878B5',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E8F1FF',
+        'on-primary-container': '#003354',
+        'secondary': '#17324D',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#D1E4FF',
+        'on-secondary-container': '#17324D',
+        'surface': '#FFFFFF',
+        'surface-container-low': '#F7F9FC',
+        'surface-container': '#EEF1F8',
+        'surface-container-high': '#E0E2EA',
+        'on-surface': '#17324D',
+        'on-surface-variant': '#43474D',
+        'outline': '#74777E',
+        'outline-variant': '#D5DAE2',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#BF0715',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#690005',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.025em', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.015em', fontWeight: '700' }],
+        'headline-md': ['26px', { lineHeight: '32px', letterSpacing: '-0.015em', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '-0.005em', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0em', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0em', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.01em', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0em', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-canvas-bg text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container overflow-x-hidden">
+
+  <div class="min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- COMPACT TOP HEADER -->
+    <header class="sticky top-0 z-40 w-full bg-surface border-b border-outline-variant">
+      <div class="px-gutter-md h-14 flex items-center justify-between gap-gutter-sm">
+        <a href="#dashboard" class="flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-md">
+          <div class="w-8 h-8 rounded-DEFAULT bg-navy-blue text-on-primary flex items-center justify-center shadow-sm shrink-0" aria-hidden="true">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2c-3.3 0-6 2.6-6 5.8 0 3.7 4.2 7.8 5.5 9a.7.7 0 0 0 1 0c1.3-1.2 5.5-5.3 5.5-9C18 4.6 15.3 2 12 2Z"></path>
+              <rect x="8.5" y="5.5" width="7" height="5" rx="1.2" fill="currentColor" fill-opacity="0.15"></rect>
+              <path d="M5 20.5h14" stroke-dasharray="2 2"></path>
+            </svg>
+          </div>
+          <span class="font-headline text-title-md text-navy-blue" data-design-text-token="title-md">SmartRide</span>
+        </a>
+
+        <div class="flex items-center gap-gutter-xs">
+          <a href="../notifications/Notifications.html" aria-label="Open Notifications (3 unread)" class="relative inline-flex items-center justify-center w-10 h-10 rounded-DEFAULT text-on-surface-variant hover:text-navy-blue hover:bg-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change">
+            <i data-lucide="bell" class="w-5 h-5" aria-hidden="true"></i>
+            <span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-accent-blue ring-2 ring-surface" aria-hidden="true"></span>
+          </a>
+
+          <a href="../login/SmartRideLogin.html" aria-label="Log out of SmartRide" class="inline-flex items-center justify-center w-10 h-10 rounded-DEFAULT text-on-surface-variant hover:text-navy-blue hover:bg-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change">
+            <i data-lucide="log-out" class="w-4 h-4" aria-hidden="true"></i>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN CONTENT: Focused Two-Section Student Layout -->
+    <main id="dashboard" class="flex-1 w-full px-gutter-md py-gutter-md pb-24 flex flex-col gap-gutter-md">
+
+      <!-- Greeting -->
+      <section aria-label="Welcome" class="pt-gutter-xs">
+        <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-navy-blue">Good Morning, Student</h1>
+      </section>
+
+      <!-- SECTION 1: Track Your Bus -->
+      <!-- COMPONENT: card-action -->
+      <article id="track-your-bus" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="w-full bg-surface rounded-lg border border-outline-variant p-gutter-md shadow-[0_8px_24px_-10px_rgba(23,50,77,0.08)] flex flex-col gap-gutter-md">
+        <header class="flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <div class="w-10 h-10 rounded-md bg-navy-blue text-on-primary flex items-center justify-center shrink-0" aria-hidden="true">
+              <i data-lucide="bus-front" class="w-5 h-5"></i>
+            </div>
+            <div class="flex flex-col">
+              <h2 class="font-headline text-title-lg text-navy-blue" data-design-text-token="title-lg">Track Your Bus</h2>
+              <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">College Route • BUS-104</span>
+            </div>
+          </div>
+
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm shrink-0">
+            <span class="w-2 h-2 rounded-full bg-success" aria-hidden="true"></span>
+            <span data-design-text-token="label-sm">Approaching</span>
+          </span>
+        </header>
+
+        <!-- Bus Location, Current Stop, Estimated Arrival -->
+        <div class="flex flex-col gap-gutter-sm rounded-md bg-surface-container-low border border-outline-variant p-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-xs text-on-surface-variant">
+              <i data-lucide="navigation" class="w-4 h-4 text-accent-blue shrink-0" aria-hidden="true"></i>
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">Bus location</span>
+            </div>
+            <span class="font-title text-title-md text-navy-blue" data-design-text-token="title-md">Near Main Gate</span>
+          </div>
+
+          <div class="h-px bg-outline-variant"></div>
+
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-xs text-on-surface-variant">
+              <i data-lucide="map-pin" class="w-4 h-4 text-accent-blue shrink-0" aria-hidden="true"></i>
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">Current stop</span>
+            </div>
+            <span class="font-title text-title-md text-navy-blue" data-design-text-token="title-md">Bus Stand</span>
+          </div>
+
+          <div class="h-px bg-outline-variant"></div>
+
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-xs text-on-surface-variant">
+              <i data-lucide="clock" class="w-4 h-4 text-accent-blue shrink-0" aria-hidden="true"></i>
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">Estimated arrival</span>
+            </div>
+            <span class="font-headline text-title-lg text-navy-blue tabular-nums" data-design-text-token="title-lg">5 min</span>
+          </div>
+        </div>
+
+        <!-- Prominent Track Bus Button -->
+        <!-- COMPONENT: button-with-icon -->
+        <a href="../track-bus/TrackBus.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="w-full min-h-[48px] inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-md bg-accent-blue text-on-primary font-label text-label-lg shadow-sm hover:bg-navy-blue focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-blue focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change">
+          <i data-lucide="navigation" class="w-4 h-4" aria-hidden="true"></i>
+          <span data-design-text-token="label-lg">Track Bus</span>
+        </a>
+      </article>
+
+      <!-- SECTION 2: Compact Pickup Status Card -->
+      <!-- COMPONENT: card-elevated -->
+      <article id="pickup-status" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full bg-surface rounded-lg border border-outline-variant p-gutter-md shadow-[0_8px_24px_-10px_rgba(23,50,77,0.08)] flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <div class="w-10 h-10 rounded-md bg-warning-container text-warning flex items-center justify-center shrink-0" aria-hidden="true">
+              <i data-lucide="clock" class="w-5 h-5"></i>
+            </div>
+            <div class="flex flex-col">
+              <h2 class="font-headline text-title-md text-navy-blue" data-design-text-token="title-md">Pickup not confirmed</h2>
+              <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Select your boarding stop before arrival</span>
+            </div>
+          </div>
+
+          <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm shrink-0" data-design-text-token="label-sm">Pending</span>
+        </div>
+
+        <!-- Confirm Pickup Button (Navigates to Check-in page) -->
+        <!-- COMPONENT: button-primary -->
+        <a href="../pickup-checkin/PickupCheckin.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full min-h-[48px] inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-md bg-accent-blue text-on-primary font-label text-label-lg shadow-sm hover:bg-navy-blue focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-blue focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change">
+          <i data-lucide="check-circle-2" class="w-4 h-4" aria-hidden="true"></i>
+          <span data-design-text-token="label-lg">Confirm Pickup</span>
+        </a>
+
+        <!-- Small "View Live Stop Demand" Expandable Option -->
+        <div class="pt-gutter-xs border-t border-outline-variant flex flex-col gap-gutter-sm">
+          <button id="toggle-demand-btn" type="button" aria-expanded="false" aria-controls="live-demand-panel" class="w-full min-h-[40px] inline-flex items-center justify-between gap-gutter-sm px-gutter-xs py-1.5 rounded-DEFAULT text-accent-blue hover:text-navy-blue font-label text-label-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change">
+            <span class="inline-flex items-center gap-gutter-xs">
+              <i data-lucide="users" class="w-4 h-4" aria-hidden="true"></i>
+              <span data-design-text-token="label-md">View Live Stop Demand</span>
+            </span>
+            <i id="demand-chevron" data-lucide="chevron-down" class="w-4 h-4 transition-transform duration-state-change ease-state-change" aria-hidden="true"></i>
+          </button>
+
+          <div id="live-demand-panel" class="hidden flex-col gap-gutter-xs rounded-md bg-surface-container-low border border-outline-variant p-gutter-md">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-md text-navy-blue" data-design-text-token="label-md">Bus Stand</span>
+              <span class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">18 students waiting</span>
+            </div>
+            <div class="h-px bg-outline-variant"></div>
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-md text-navy-blue" data-design-text-token="label-md">Park Stop</span>
+              <span class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">12 students waiting</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+    </main>
+
+    <!-- FIXED MOBILE BOTTOM NAVIGATION BAR -->
+    <nav aria-label="Mobile Navigation" class="fixed bottom-0 inset-x-0 z-40 bg-surface border-t border-outline-variant px-gutter-sm py-1.5">
+      <div class="grid grid-cols-4 gap-gutter-xs max-w-md mx-auto">
+        <a href="#dashboard" aria-current="page" class="flex flex-col items-center justify-center gap-1 min-h-[48px] py-1.5 rounded-md bg-primary-container/60 text-navy-blue font-label text-label-sm">
+          <i data-lucide="layout-dashboard" class="w-5 h-5 text-accent-blue" aria-hidden="true"></i>
+          <span data-design-text-token="label-sm">Dashboard</span>
+        </a>
+        <a href="../track-bus/TrackBus.html" class="flex flex-col items-center justify-center gap-1 min-h-[48px] py-1.5 rounded-md text-on-surface-variant hover:text-navy-blue font-label text-label-sm">
+          <i data-lucide="navigation" class="w-5 h-5" aria-hidden="true"></i>
+          <span data-design-text-token="label-sm">Track Bus</span>
+        </a>
+        <a href="../pickup-checkin/PickupCheckin.html" class="flex flex-col items-center justify-center gap-1 min-h-[48px] py-1.5 rounded-md text-on-surface-variant hover:text-navy-blue font-label text-label-sm">
+          <i data-lucide="check-circle-2" class="w-5 h-5" aria-hidden="true"></i>
+          <span data-design-text-token="label-sm">Check-in</span>
+        </a>
+        <a href="../login/SmartRideLogin.html" class="flex flex-col items-center justify-center gap-1 min-h-[48px] py-1.5 rounded-md text-on-surface-variant hover:text-navy-blue font-label text-label-sm">
+          <i data-lucide="user" class="w-5 h-5" aria-hidden="true"></i>
+          <span data-design-text-token="label-sm">Profile</span>
+        </a>
+      </div>
+    </nav>
+
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) {
+        lucide.createIcons();
+      }
+
+      const toggleDemandBtn = document.getElementById('toggle-demand-btn');
+      const liveDemandPanel = document.getElementById('live-demand-panel');
+      const demandChevron = document.getElementById('demand-chevron');
+
+      toggleDemandBtn.addEventListener('click', () => {
+        const isExpanded = toggleDemandBtn.getAttribute('aria-expanded') === 'true';
+        toggleDemandBtn.setAttribute('aria-expanded', String(!isExpanded));
+        liveDemandPanel.classList.toggle('hidden', isExpanded);
+        liveDemandPanel.classList.toggle('flex', !isExpanded);
+        demandChevron.classList.toggle('rotate-180', !isExpanded);
+      });
+    });
+  </script>
+
+
+
+</body></html>
