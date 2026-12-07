@@ -433,52 +433,6 @@ export function SmartRideStateProvider({
     }
   }, [isAdminApiActive, authSession?.demoUserId, refreshAdminPortal]);
 
-  // Realtime subscription across Passenger, Driver, and Admin portals (SSE in demo, Supabase Realtime in production)
-  useEffect(() => {
-    const isDemo = authSession?.authMode === 'demo' && Boolean(authSession?.demoUserId);
-    const isSupabase = authSession?.authMode === 'supabase' && Boolean(authSession?.accessToken);
-    if (isMockDataMode() || (!isDemo && !isSupabase)) {
-      setRealtimeStatus('disconnected');
-      return undefined;
-    }
-
-    let refreshTimer = null;
-    const triggerActivePortalRefresh = () => {
-      if (refreshTimer) clearTimeout(refreshTimer);
-      refreshTimer = setTimeout(() => {
-        if (isPassengerApiActive) refreshPassengerPortal(authSession);
-        if (isDriverApiActive) refreshDriverPortal(authSession);
-        if (isAdminApiActive) refreshAdminPortal(authSession);
-      }, 150);
-    };
-
-    const subscription = subscribeToRealtimeUpdates(authSession, {
-      onStatusChange: setRealtimeStatus,
-      onEvent: () => {
-        triggerActivePortalRefresh();
-      },
-    });
-
-    const handleOnline = () => {
-      triggerActivePortalRefresh();
-    };
-    window.addEventListener('online', handleOnline);
-
-    return () => {
-      if (refreshTimer) clearTimeout(refreshTimer);
-      window.removeEventListener('online', handleOnline);
-      subscription.close();
-    };
-  }, [
-    authSession,
-    isPassengerApiActive,
-    isDriverApiActive,
-    isAdminApiActive,
-    refreshPassengerPortal,
-    refreshDriverPortal,
-    refreshAdminPortal,
-  ]);
-
   // Compute live stop counts reflecting student check-in (used in Mock Mode)
   const activeCheckinStop = todayCheckin.confirmed ? todayCheckin.stopName : null;
 
@@ -2099,6 +2053,52 @@ export function SmartRideStateProvider({
       },
     }));
   };
+
+  // Realtime subscription across Passenger, Driver, and Admin portals (SSE in demo, Supabase Realtime in production)
+  useEffect(() => {
+    const isDemo = authSession?.authMode === 'demo' && Boolean(authSession?.demoUserId);
+    const isSupabase = authSession?.authMode === 'supabase' && Boolean(authSession?.accessToken);
+    if (isMockDataMode() || (!isDemo && !isSupabase)) {
+      setRealtimeStatus('disconnected');
+      return undefined;
+    }
+
+    let refreshTimer = null;
+    const triggerActivePortalRefresh = () => {
+      if (refreshTimer) clearTimeout(refreshTimer);
+      refreshTimer = setTimeout(() => {
+        if (isPassengerApiActive) refreshPassengerPortal(authSession);
+        if (isDriverApiActive) refreshDriverPortal(authSession);
+        if (isAdminApiActive) refreshAdminPortal(authSession);
+      }, 150);
+    };
+
+    const subscription = subscribeToRealtimeUpdates(authSession, {
+      onStatusChange: setRealtimeStatus,
+      onEvent: () => {
+        triggerActivePortalRefresh();
+      },
+    });
+
+    const handleOnline = () => {
+      triggerActivePortalRefresh();
+    };
+    window.addEventListener('online', handleOnline);
+
+    return () => {
+      if (refreshTimer) clearTimeout(refreshTimer);
+      window.removeEventListener('online', handleOnline);
+      subscription.close();
+    };
+  }, [
+    authSession,
+    isPassengerApiActive,
+    isDriverApiActive,
+    isAdminApiActive,
+    refreshPassengerPortal,
+    refreshDriverPortal,
+    refreshAdminPortal,
+  ]);
 
   const unreadCount = studentNotifications.filter((item) => !item.read).length;
   const unreadAlertsCount = adminAlerts.filter((a) => !a.read).length;
