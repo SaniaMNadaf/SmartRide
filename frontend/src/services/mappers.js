@@ -213,13 +213,45 @@ export function mapBusTrackingSummary({
     estimates.find((est) => est.busId === primaryBus.id) ||
     null;
 
+  const getBusDirection = (busNumber) =>
+    busNumber === 'BUS-112'
+      ? 'PES College of Engineering → Park / Court Stop → KSRTC Bus Stand'
+      : 'KSRTC Bus Stand → Park / Court Stop → PES College of Engineering';
+
+  const liveMapBuses = (fleet?.buses || [])
+    .map((bus) => {
+      const isActiveTrip = bus.status === 'on_trip' || bus.currentTrip?.status === 'active';
+      if (!isActiveTrip) return null;
+      const loc = locations.find((l) => l.bus_id === bus.id) || bus.location || null;
+      const hasCoords =
+        loc && typeof loc.latitude === 'number' && typeof loc.longitude === 'number';
+      const fresh = Boolean(hasCoords && !loc?.isStale);
+      if (!fresh) return null;
+      const proj = projectGpsToRouteSvg(loc.latitude, loc.longitude);
+      const isFull = Boolean(bus.currentTrip?.is_full);
+      return {
+        id: bus.bus_number,
+        x: proj.x,
+        y: proj.y,
+        latitude: loc.latitude,
+        longitude: loc.longitude,
+        direction: getBusDirection(bus.bus_number),
+        isFull,
+        label: `${bus.bus_number} • ${isFull ? 'Full' : 'Live'}`,
+        status: isFull ? 'full' : 'active',
+        labelPlacement: 'bottom',
+        labelWidth: 128,
+      };
+    })
+    .filter(Boolean);
+
   if (!hasFreshGps) {
     return {
       busCode: primaryBus.bus_number,
       registration: primaryBus.registration || '',
       routeName: COMMON_ROUTE_NAME,
-      routeSummary: `KSRTC Bus Stand → Park / Court Stop → ${COLLEGE_NAME}`,
-      hasLiveGps: false,
+      routeSummary: getBusDirection(primaryBus.bus_number),
+      hasLiveGps: liveMapBuses.length > 0,
       isGpsStale: isStale,
       gpsStatusLabel: isStale ? 'GPS Signal Stale' : 'Live GPS Unavailable',
       statusLabel: isStale
@@ -236,7 +268,7 @@ export function mapBusTrackingSummary({
           ? normalizeStopName(primaryBus.currentTrip.stops.stop_name)
           : 'Awaiting live GPS signal',
       eta: stopEta ? stopEta.etaLabel : 'Unavailable',
-      mapBuses: [],
+      mapBuses: liveMapBuses,
       lastUpdatedAt: busLocation?.updated_at || null,
     };
   }
@@ -247,7 +279,7 @@ export function mapBusTrackingSummary({
     busCode: primaryBus.bus_number,
     registration: primaryBus.registration || '',
     routeName: COMMON_ROUTE_NAME,
-    routeSummary: `KSRTC Bus Stand → Park / Court Stop → ${COLLEGE_NAME}`,
+    routeSummary: getBusDirection(primaryBus.bus_number),
     hasLiveGps: true,
     isGpsStale: false,
     gpsStatusLabel: busLocation.is_simulated ? 'Simulated GPS Active' : 'Live GPS Active',
@@ -258,11 +290,14 @@ export function mapBusTrackingSummary({
       : `GPS (${coordText})`,
     currentStop: stopEta ? normalizeStopName(stopEta.stopName) : 'In Transit',
     eta: stopEta ? stopEta.etaLabel : 'Calculating...',
-    mapBuses: [
+    mapBuses: liveMapBuses.length > 0 ? liveMapBuses : [
       {
         id: primaryBus.bus_number,
         x: projected.x,
         y: projected.y,
+        latitude: busLocation.latitude,
+        longitude: busLocation.longitude,
+        direction: getBusDirection(primaryBus.bus_number),
         label: `${primaryBus.bus_number} • Live`,
         status: 'active',
         labelPlacement: 'bottom',
@@ -489,6 +524,8 @@ export function mapBackendAdminBuses(fleetBuses = [], fleetDrivers = []) {
       isGpsStale: isStale,
       gpsStatusLabel,
       mockLocation: locationLabel,
+      latitude: hasLiveGps ? loc.latitude : null,
+      longitude: hasLiveGps ? loc.longitude : null,
       mapPos: hasLiveGps ? projectGpsToRouteSvg(loc.latitude, loc.longitude) : null,
     };
   });

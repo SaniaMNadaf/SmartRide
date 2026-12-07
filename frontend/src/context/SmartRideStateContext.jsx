@@ -606,7 +606,12 @@ export function SmartRideStateProvider({
     return { ok: true };
   };
 
-  const confirmPickup = async ({ stopId = null, stopName, saveAsDefault = false }) => {
+  const confirmPickup = async ({
+    stopId = null,
+    stopName,
+    saveAsDefault = false,
+    arrivalWindow = null,
+  }) => {
     const normalizedStop = normalizeStopName(stopName);
 
     if (isPassengerApiActive) {
@@ -620,6 +625,7 @@ export function SmartRideStateProvider({
           stopId: stopId || targetStopMeta?.id,
           stopName: normalizedStop,
           todayPickupStop: normalizedStop,
+          arrivalWindow,
         });
 
         let nextDefault = defaultStop;
@@ -644,8 +650,10 @@ export function SmartRideStateProvider({
         );
         setTodayCheckin({
           ...mappedCheckin,
-          note:
-            saveAsDefault && normalizedStop !== defaultStop
+          driverNotified: Boolean(created?.request?.driverNotified || arrivalWindow),
+          note: created?.request?.driverNotified || arrivalWindow
+            ? `Driver D1 has been notified ("I'll board in ${arrivalWindow || '1–2 minutes'}").`
+            : saveAsDefault && normalizedStop !== defaultStop
               ? `Saved ${normalizedStop} as your usual pickup stop.`
               : mappedCheckin.note,
         });

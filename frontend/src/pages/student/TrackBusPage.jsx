@@ -1,6 +1,6 @@
 import { BusFront, Radio } from 'lucide-react';
 import StudentLayout from '../../components/layout/StudentLayout.jsx';
-import RouteMapPlaceholder from '../../components/map/RouteMapPlaceholder.jsx';
+import LeafletRouteMap from '../../components/map/LeafletRouteMap.jsx';
 import AlertBanner from '../../components/ui/AlertBanner.jsx';
 import LoadingSpinner from '../../components/ui/LoadingSpinner.jsx';
 import StatusBadge from '../../components/ui/StatusBadge.jsx';
@@ -81,24 +81,19 @@ export default function TrackBusPage() {
       )}
 
       {/* Main Map Focus */}
-      <RouteMapPlaceholder
-        stops={STUDENT_ROUTE_STOPS}
+      <LeafletRouteMap
         buses={busTracking.mapBuses}
+        gpsState={
+          passengerLoading
+            ? 'connecting'
+            : busTracking.hasLiveGps
+              ? 'live'
+              : busTracking.isGpsStale
+                ? 'stale'
+                : 'unavailable'
+        }
         heightClass="h-96"
         ariaLabel={`Route map showing ${busTracking.busCode} along ${busTracking.routeSummary}`}
-        topLeftOverlay={
-          <div className="inline-flex items-center gap-1.5">
-            <Radio
-              className={`w-3.5 h-3.5 ${
-                busTracking.hasLiveGps ? 'text-accent-blue' : 'text-on-surface-variant'
-              }`}
-              aria-hidden="true"
-            />
-            <span className="font-mono text-mono-sm text-navy-blue tabular-nums">
-              {busTracking.busCode} • {busTracking.gpsStatusLabel}
-            </span>
-          </div>
-        }
       />
 
       {/* Bus Information Card */}

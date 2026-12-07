@@ -278,7 +278,7 @@ async function updateTripCapacity({ tripId, driverId, isFull, isAdmin = false })
   const updated = unwrap(
     await supabase
       .from('trips')
-      .update({ onboard_count: nextCount })
+      .update({ is_full: isFull, onboard_count: nextCount })
       .eq('id', tripId)
       .select('*, buses(id, bus_number, capacity), stops(id, stop_name)')
       .single(),

@@ -55,7 +55,7 @@ export async function saveDefaultPickupStop(session, defaultPickupStop, options 
 
 export async function submitPickupRequest(
   session,
-  { stopId, stopName, todayPickupStop },
+  { stopId, stopName, todayPickupStop, arrivalWindow = null },
   options = {},
 ) {
   return apiRequest('/requests', {
@@ -64,6 +64,7 @@ export async function submitPickupRequest(
       stopId,
       stopName,
       today_pickup_stop: todayPickupStop ?? stopName,
+      ...(arrivalWindow ? { arrivalWindow } : {}),
     },
     ...getRequestAuth(session, options),
   });

@@ -49,14 +49,38 @@ router.post(
   '/',
   requireRole('student', 'lecturer'),
   asyncHandler(async (req, res) => {
-    const { stopId, stopName, todayPickupStop, today_pickup_stop } = req.body;
+    const { stopId, stopName, todayPickupStop, today_pickup_stop, arrivalWindow } = req.body;
     const request = await requestService.createPickupRequest({
       studentId: req.user.id,
       stopId,
       stopName,
-      todayPickupStop: today_pickup_stop ?? todayPickupStop
+      todayPickupStop: today_pickup_stop ?? todayPickupStop,
+      arrivalWindow: arrivalWindow || null,
     });
     res.status(201).json({ request });
+  })
+);
+
+// GET /api/requests/driver/waiting - Driver views active pickup requests for boarding confirmation
+router.get(
+  '/driver/waiting',
+  requireRole('driver'),
+  asyncHandler(async (req, res) => {
+    const requests = await requestService.listDriverPickupRequests(req.user.id);
+    res.json({ requests });
+  })
+);
+
+// PATCH /api/requests/:id/board - Driver confirms a student has boarded
+router.patch(
+  '/:id/board',
+  requireRole('driver'),
+  asyncHandler(async (req, res) => {
+    const request = await requestService.confirmBoarding({
+      requestId: req.params.id,
+      driverId: req.user.id,
+    });
+    res.json({ request });
   })
 );
 

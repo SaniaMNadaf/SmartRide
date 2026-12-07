@@ -70,7 +70,7 @@ async function resolveStop({ stopId, stopName }) {
  * Stores `today_pickup_stop` on the daily check-in record, falling back to `default_pickup_stop`
  * on the student's profile if no stop is explicitly provided.
  */
-async function createPickupRequest({ studentId, stopId, stopName, todayPickupStop }) {
+async function createPickupRequest({ studentId, stopId, stopName, todayPickupStop, arrivalWindow = null }) {
   if (shouldUseDemoDataStore(studentId)) {
     return createDemoPickupRequest({ studentId, stopId, stopName, todayPickupStop });
   }
@@ -126,7 +126,24 @@ async function createPickupRequest({ studentId, stopId, stopName, todayPickupSto
     'Failed to create pickup request'
   );
 
-  return created;
+  let driverNotified = false;
+  if (arrivalWindow) {
+    const displayStop =
+      stop.stop_name === 'Bus Stand'
+        ? 'KSRTC Bus Stand'
+        : stop.stop_name === 'Court Stop'
+          ? 'Park / Court Stop'
+          : stop.stop_name;
+    await supabase.from('status_messages').insert({
+      stop_id: stop.id,
+      target_role: 'driver',
+      level: 'info',
+      message: `Student pickup request at ${displayStop}: "I'll board in ${arrivalWindow}".`,
+    });
+    driverNotified = true;
+  }
+
+  return { ...created, driverNotified, arrivalWindow };
 }
 
 async function getStudentDefaultStop(studentId, profileDefaultStop = null) {
@@ -225,11 +242,91 @@ async function getStudentRequests(studentId) {
   );
 }
 
+async function listDriverPickupRequests(driverId) {
+  if (shouldUseDemoDataStore(driverId)) {
+    return [];
+  }
+  const supabase = getSupabaseAdmin();
+  return unwrap(
+    await supabase
+      .from('pickup_requests')
+      .select('id, student_id, today_pickup_stop, status, created_at, profiles!pickup_requests_student_id_fkey(name, usn, staff_id)')
+      .in('status', ['waiting', 'assigned', 'boarded'])
+      .order('created_at', { ascending: true }),
+    'Failed to load driver pickup requests'
+  );
+}
+
+async function confirmBoarding({ requestId, driverId }) {
+  if (shouldUseDemoDataStore(driverId)) {
+    return { id: requestId, status: 'boarded' };
+  }
+  const supabase = getSupabaseAdmin();
+
+  const { data: bus } = await supabase
+    .from('buses')
+    .select('id, bus_number, driver_id')
+    .eq('driver_id', driverId)
+    .maybeSingle();
+  if (!bus) {
+    throw new HttpError(403, 'Driver has no assigned bus', 'NO_ASSIGNED_BUS');
+  }
+
+  const { data: activeTrip } = await supabase
+    .from('trips')
+    .select('id, is_full, status')
+    .eq('bus_id', bus.id)
+    .eq('driver_id', driverId)
+    .eq('status', 'active')
+    .maybeSingle();
+
+  if (!activeTrip) {
+    throw new HttpError(409, 'Start an active trip before confirming boarding.', 'ACTIVE_TRIP_REQUIRED');
+  }
+  if (activeTrip.is_full) {
+    throw new HttpError(409, 'Cannot confirm boarding while bus is marked Full.', 'BUS_FULL');
+  }
+
+  const existing = unwrap(
+    await supabase
+      .from('pickup_requests')
+      .select('id, status, today_pickup_stop')
+      .eq('id', requestId)
+      .single(),
+    'Pickup request not found'
+  );
+
+  if (!['waiting', 'assigned'].includes(existing.status)) {
+    throw new HttpError(
+      409,
+      `Cannot confirm boarding for request in "${existing.status}" state`,
+      'INVALID_STATE_TRANSITION'
+    );
+  }
+
+  const updated = unwrap(
+    await supabase
+      .from('pickup_requests')
+      .update({
+        status: 'boarded',
+        ...(activeTrip?.id ? { trip_id: activeTrip.id } : {}),
+      })
+      .eq('id', requestId)
+      .select('*, stops(id, stop_name)')
+      .single(),
+    'Failed to confirm boarding'
+  );
+
+  return updated;
+}
+
 module.exports = {
   resolveStop,
   createPickupRequest,
   getStudentDefaultStop,
   updateStudentDefaultStop,
   cancelPickupRequest,
-  getStudentRequests
+  getStudentRequests,
+  listDriverPickupRequests,
+  confirmBoarding,
 };

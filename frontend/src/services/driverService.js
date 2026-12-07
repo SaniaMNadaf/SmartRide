@@ -74,6 +74,20 @@ export async function fetchDriverDemand(session, options = {}) {
   });
 }
 
+export async function fetchDriverWaitingRequests(session, options = {}) {
+  return apiRequest('/requests/driver/waiting', {
+    method: 'GET',
+    ...getRequestAuth(session, options),
+  });
+}
+
+export async function confirmPassengerBoarding(session, requestId, options = {}) {
+  return apiRequest(`/requests/${requestId}/board`, {
+    method: 'PATCH',
+    ...getRequestAuth(session, options),
+  });
+}
+
 export async function sendDriverLocation(
   session,
   { busId, latitude, longitude, isSimulated = false },

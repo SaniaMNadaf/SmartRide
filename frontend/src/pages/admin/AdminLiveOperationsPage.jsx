@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import AdminLayout from '../../components/layout/AdminLayout.jsx';
-import RouteMapPlaceholder from '../../components/map/RouteMapPlaceholder.jsx';
+import LeafletRouteMap from '../../components/map/LeafletRouteMap.jsx';
 import StatusBadge from '../../components/ui/StatusBadge.jsx';
 import { useAdminPortal } from '../../context/AdminPortalContext.jsx';
 import { ADMIN_COLLEGE_INFO } from '../../data/adminMockData.js';
@@ -63,6 +63,8 @@ export default function AdminLiveOperationsPage() {
       id: bus.busCode,
       x: bus.mapPos?.x ?? 248,
       y: bus.mapPos?.y ?? 240,
+      latitude: bus.latitude,
+      longitude: bus.longitude,
       label: markerLabel,
       status: markerStatus,
       labelPlacement: bus.mapPos?.labelPlacement ?? 'bottom',
@@ -120,29 +122,17 @@ export default function AdminLiveOperationsPage() {
       {/* Map-First Operations Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-gutter-md items-start">
         <div className="lg:col-span-2 flex flex-col gap-gutter-md">
-          <RouteMapPlaceholder
-            stops={ADMIN_ROUTE_STOPS}
+          <LeafletRouteMap
             buses={mapBuses}
+            gpsState={
+              mapBuses.length > 0
+                ? 'live'
+                : buses.some((b) => b.isGpsStale)
+                  ? 'stale'
+                  : 'unavailable'
+            }
             heightClass="h-80 sm:h-96 lg:h-[460px]"
             ariaLabel={`Live fleet map showing buses along the common route for ${ADMIN_COLLEGE_INFO.name}`}
-            topLeftOverlay={
-              <>
-                <div className="inline-flex items-center gap-1.5">
-                  <span className="w-2.5 h-2.5 rounded-full bg-accent-blue" aria-hidden="true" />
-                  <span className="font-label text-label-sm text-navy-blue">Not Full</span>
-                </div>
-                <div className="inline-flex items-center gap-1.5">
-                  <span className="w-2.5 h-2.5 rounded-full bg-error" aria-hidden="true" />
-                  <span className="font-label text-label-sm text-error">Full</span>
-                </div>
-                <div className="inline-flex items-center gap-1.5">
-                  <span className="w-2.5 h-2.5 rounded-full bg-outline" aria-hidden="true" />
-                  <span className="font-label text-label-sm text-on-surface-variant">
-                    Inactive
-                  </span>
-                </div>
-              </>
-            }
           />
 
           {/* Live Student Demand at Both Pickup Stops */}

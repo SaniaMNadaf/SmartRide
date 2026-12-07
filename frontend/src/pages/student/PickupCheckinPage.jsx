@@ -25,6 +25,7 @@ export default function PickupCheckinPage() {
     todayCheckin.confirmed && todayCheckin.stopName ? todayCheckin.stopName : defaultStop,
   );
   const [saveAsDefault, setSaveAsDefault] = useState(false);
+  const [boardInTwoMins, setBoardInTwoMins] = useState(true);
   const [errorMessage, setErrorMessage] = useState('');
 
   useEffect(() => {
@@ -61,6 +62,7 @@ export default function PickupCheckinPage() {
       stopId: matchedStop?.id || null,
       stopName: selectedStop,
       saveAsDefault,
+      arrivalWindow: boardInTwoMins ? '1–2 minutes' : null,
     });
     if (result?.ok === false && result.error) {
       setErrorMessage(result.error);
@@ -160,6 +162,26 @@ export default function PickupCheckinPage() {
             })}
             </fieldset>
           )}
+
+          <div className="rounded-md border border-outline-variant bg-surface px-gutter-md py-3">
+            <label className="flex items-start gap-gutter-sm cursor-pointer select-none">
+              <input
+                id="board-two-mins-checkbox"
+                type="checkbox"
+                checked={boardInTwoMins}
+                onChange={(event) => setBoardInTwoMins(event.target.checked)}
+                className="mt-0.5 w-4 h-4 rounded-sm border-outline text-primary focus:ring-2 focus:ring-primary/25 focus:ring-offset-0"
+              />
+              <div className="flex flex-col gap-0.5">
+                <span className="font-label text-label-md text-navy-blue">
+                  I&apos;ll board in 1–2 minutes
+                </span>
+                <span className="font-body text-body-sm text-on-surface-variant">
+                  Sends a real-time boarding alert to Driver D1.
+                </span>
+              </div>
+            </label>
+          </div>
 
           {isSwitchingFromDefault && (
             <div className="rounded-md border border-outline-variant bg-surface px-gutter-md py-3">
