@@ -999,9 +999,12 @@ export function SmartRideStateProvider({
   );
 
   useEffect(() => {
-    if (isDriverApiActive) {
+    if (!isDriverApiActive) return undefined;
+    refreshDriverPortal(authSession);
+    const pollTimer = setInterval(() => {
       refreshDriverPortal(authSession);
-    }
+    }, 5000);
+    return () => clearInterval(pollTimer);
   }, [isDriverApiActive, authSession?.demoUserId, refreshDriverPortal]);
 
   // Real browser GPS watch during an active API trip (never fabricates coordinates)

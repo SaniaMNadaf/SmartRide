@@ -253,18 +253,25 @@ export default function DriverDashboardPage() {
       {/* Live Student Pickup Counts */}
       <PickupCountsSection />
 
-      {/* Driver Realtime Notifications */}
-      {driverNotifications.length > 0 && (
-        <section
-          aria-label="Driver Notifications"
-          className="w-full bg-surface rounded-lg border border-outline-variant p-gutter-md shadow-[0_6px_20px_-8px_rgba(23,50,77,0.06)] flex flex-col gap-gutter-sm"
-        >
-          <div className="flex items-center justify-between">
-            <h2 className="font-headline text-title-md text-navy-blue">
-              Pickup &amp; Dispatch Alerts
-            </h2>
-            <StatusBadge tone="primary">{driverNotifications.length}</StatusBadge>
-          </div>
+      {/* Driver Realtime Notifications (always visible, even when empty) */}
+      <section
+        aria-label="Driver Notifications"
+        className="w-full bg-surface rounded-lg border border-outline-variant p-gutter-md shadow-[0_6px_20px_-8px_rgba(23,50,77,0.06)] flex flex-col gap-gutter-sm"
+      >
+        <div className="flex items-center justify-between">
+          <h2 className="font-headline text-title-md text-navy-blue">
+            Pickup &amp; Dispatch Alerts
+          </h2>
+          <StatusBadge tone={driverNotifications.length > 0 ? 'primary' : 'neutral'}>
+            {driverNotifications.length}
+          </StatusBadge>
+        </div>
+
+        {driverNotifications.length === 0 ? (
+          <p className="font-body text-body-sm text-on-surface-variant py-2">
+            No new alerts
+          </p>
+        ) : (
           <div className="flex flex-col gap-gutter-xs">
             {driverNotifications.slice(0, 5).map((notif) => (
               <div
@@ -288,8 +295,8 @@ export default function DriverDashboardPage() {
               </div>
             ))}
           </div>
-        </section>
-      )}
+        )}
+      </section>
 
       {/* Bus Capacity One-Tap Control */}
       <CapacityToggle
