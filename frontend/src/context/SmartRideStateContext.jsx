@@ -363,34 +363,31 @@ export function SmartRideStateProvider({
   const [adminError, setAdminError] = useState('');
   const [realtimeStatus, setRealtimeStatus] = useState('disconnected');
 
+  const hasApiSession = (s) =>
+    Boolean(
+      !isMockDataMode() &&
+        ((s?.authMode === 'demo' && s?.demoUserId) ||
+          (s?.authMode === 'supabase' && s?.accessToken)),
+    );
+
   const isPassengerApiActive = Boolean(
-    !isMockDataMode() &&
-      authSession?.authMode === 'demo' &&
-      authSession?.demoUserId &&
+    hasApiSession(authSession) &&
       ['student', 'lecturer'].includes(authSession?.user?.role),
   );
 
   const isDriverApiActive = Boolean(
-    !isMockDataMode() &&
-      authSession?.authMode === 'demo' &&
-      authSession?.demoUserId &&
-      authSession?.user?.role === 'driver',
+    hasApiSession(authSession) && authSession?.user?.role === 'driver',
   );
 
   const isAdminApiActive = Boolean(
-    !isMockDataMode() &&
-      authSession?.authMode === 'demo' &&
-      authSession?.demoUserId &&
-      authSession?.user?.role === 'admin',
+    hasApiSession(authSession) && authSession?.user?.role === 'admin',
   );
 
   const refreshAdminPortal = useCallback(
     async (sessionOverride = null) => {
       const activeSession = sessionOverride || authSession;
       if (
-        isMockDataMode() ||
-        activeSession?.authMode !== 'demo' ||
-        !activeSession?.demoUserId ||
+        !hasApiSession(activeSession) ||
         activeSession?.user?.role !== 'admin'
       ) {
         return null;
@@ -503,9 +500,7 @@ export function SmartRideStateProvider({
     async (sessionOverride = null) => {
       const activeSession = sessionOverride || authSession;
       if (
-        isMockDataMode() ||
-        activeSession?.authMode !== 'demo' ||
-        !activeSession?.demoUserId ||
+        !hasApiSession(activeSession) ||
         !['student', 'lecturer'].includes(activeSession?.user?.role)
       ) {
         return null;
@@ -953,9 +948,7 @@ export function SmartRideStateProvider({
     async (sessionOverride = null) => {
       const activeSession = sessionOverride || authSession;
       if (
-        isMockDataMode() ||
-        activeSession?.authMode !== 'demo' ||
-        !activeSession?.demoUserId ||
+        !hasApiSession(activeSession) ||
         activeSession?.user?.role !== 'driver'
       ) {
         return null;
