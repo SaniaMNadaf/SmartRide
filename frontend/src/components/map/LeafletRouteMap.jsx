@@ -28,7 +28,7 @@ export const MANDYA_ROUTE_STOPS = [
 ];
 
 const OSRM_ROUTE_URL =
-  'https://router.project-osrm.org/route/v1/driving/76.88961,12.52799;76.8842,12.5218;76.8786,12.5175?overview=full&geometries=geojson';
+  'https://router.project-osrm.org/route/v1/driving/76.8786,12.5175;76.8842,12.5218;76.88961,12.52799?overview=full&geometries=geojson';
 
 function createStopIcon(isDestination = false) {
   const bg = isDestination ? '#17324D' : '#2563EB';
@@ -87,7 +87,7 @@ export default function LeafletRouteMap({
   ariaLabel = 'Live route map for KSRTC Bus Stand to PES College of Engineering, Mandya',
 }) {
   const fallbackCoords = useMemo(
-    () => MANDYA_ROUTE_STOPS.map((s) => [s.lat, s.lng]),
+    () => [...MANDYA_ROUTE_STOPS].reverse().map((s) => [s.lat, s.lng]),
     [],
   );
   const [routeCoords, setRouteCoords] = useState(fallbackCoords);
