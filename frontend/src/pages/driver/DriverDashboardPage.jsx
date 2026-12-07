@@ -206,14 +206,27 @@ export default function DriverDashboardPage() {
           )}
 
           {tripState === 'completed' && (
-            <div className="rounded-md bg-primary-container/50 border border-primary/20 p-gutter-md flex flex-col gap-gutter-xs text-center">
-              <span className="font-title text-title-md text-navy-blue">
-                Trip Completed
-              </span>
-              <p className="font-body text-body-sm text-on-primary-container">
-                GPS tracking has stopped for {driverProfile.busCode}.
-                {currentTrip ? ` (${currentTrip.tripId} • ${currentTrip.tripDate})` : ''}
-              </p>
+            <div className="flex flex-col gap-gutter-sm">
+              <div className="rounded-md bg-primary-container/50 border border-primary/20 p-gutter-md flex flex-col gap-gutter-xs text-center">
+                <span className="font-title text-title-md text-navy-blue">
+                  Trip Completed
+                </span>
+                <p className="font-body text-body-sm text-on-primary-container">
+                  GPS tracking has stopped for {driverProfile.busCode}.
+                  {currentTrip ? ` (${currentTrip.tripId} • ${currentTrip.tripDate})` : ''}
+                </p>
+              </div>
+              <Button
+                type="button"
+                variant="primary"
+                size="xl"
+                fullWidth
+                leftIcon={Play}
+                disabled={driverLoading || driverActionLoading || unassignedInApi}
+                onClick={startTrip}
+              >
+                {driverActionLoading ? 'Starting Trip...' : 'Start New Trip'}
+              </Button>
             </div>
           )}
 
